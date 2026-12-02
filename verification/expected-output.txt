@@ -1,0 +1,3 @@
+certified level intervals: 45
+smallest lower-endpoint margin: 18488446327611/102400000000000000
+angular bins: 2048

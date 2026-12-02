@@ -1,0 +1,30 @@
+minimum gap in degrees: 1-2
+gap boxes: 216
+level intervals: 3288
+angular cells per half-gap: 1536
+minimum rational margin: 26488857661035666670247/256699246546216453803082399088640000000000
+minimum gap in degrees: 2-4
+gap boxes: 216
+level intervals: 1106
+angular cells per half-gap: 1024
+minimum rational margin: 1746329071618679/101330991615836160000000000
+minimum gap in degrees: 4-8
+gap boxes: 216
+level intervals: 389
+angular cells per half-gap: 768
+minimum rational margin: 79529846653781/695784701952000000000
+minimum gap in degrees: 8-16
+gap boxes: 216
+level intervals: 154
+angular cells per half-gap: 512
+minimum rational margin: 602496294607/251658240000000000
+minimum gap in degrees: 16-30
+gap boxes: 182
+level intervals: 73
+angular cells per half-gap: 512
+minimum rational margin: 33933642851863/754974720000000000
+minimum gap in degrees: 30-60
+gap boxes: 231
+level intervals: 133
+angular cells per half-gap: 256
+minimum rational margin: 372947507/983040000000000

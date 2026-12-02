@@ -1,0 +1,70 @@
+
+trine_certificate.py
+certified level intervals: 45
+smallest lower-endpoint margin: 18488446327611/102400000000000000
+angular bins: 2048
+
+wedge_constants.py
+All thin-wedge numerical bounds verified.
+
+intermediate_wedge_constants.py
+All intermediate-wedge endpoint constants verified.
+
+projective_gaps.py
+minimum gap in degrees: 1-2
+gap boxes: 216
+level intervals: 3288
+angular cells per half-gap: 1536
+minimum rational margin: 26488857661035666670247/256699246546216453803082399088640000000000
+minimum gap in degrees: 2-4
+gap boxes: 216
+level intervals: 1106
+angular cells per half-gap: 1024
+minimum rational margin: 1746329071618679/101330991615836160000000000
+minimum gap in degrees: 4-8
+gap boxes: 216
+level intervals: 389
+angular cells per half-gap: 768
+minimum rational margin: 79529846653781/695784701952000000000
+minimum gap in degrees: 8-16
+gap boxes: 216
+level intervals: 154
+angular cells per half-gap: 512
+minimum rational margin: 602496294607/251658240000000000
+minimum gap in degrees: 16-30
+gap boxes: 182
+level intervals: 73
+angular cells per half-gap: 512
+minimum rational margin: 33933642851863/754974720000000000
+minimum gap in degrees: 30-60
+gap boxes: 231
+level intervals: 133
+angular cells per half-gap: 256
+minimum rational margin: 372947507/983040000000000
+
+verify_ranges.py
+Verified conditional scale bounds and overlap constant.
+
+equicorrelation
+alpha [0.0009765625, 0.96875], correlation [-3/8,0]
+verified 179059 leaves after 358116 visits; min positive lower bound 2.2832713e-11; max negative derivative upper bound -1.3306384e-10
+extension r=[-1/2,-3/8], 376 level intervals (751 visits), smallest terminal scaled gap 4.510013e-07
+upper endpoint: 128 scalar cells; smallest lower threshold gap 0.002193224706
+
+upper_band
+high-level derivative: 564 leaves, 1126 visits, min mixed lower 0.00784067497, max alpha upper -0.000716473936
+
+low_band
+low strip: 53775 leaves, 107548 visits, min G lower 7.79416241e-14, max G_r upper -8.21524054e-15
+five tail constant bounds verified
+
+cube-lower
+certified 1/128 <= alpha <= 1/8 in 198 intervals
+minimum rational margin 8379082399213/4831838208000000000
+
+middle_extended
+certified intervals 57 on [1/8,15/16]
+minimum certified margin >= 1770537856934/819200000000000
+
+upper_end
+377230/819200 342325/819200 364231/819200 sum 1083786 / 819200 ; cutoff 161/2048
