@@ -1,0 +1,32 @@
+\begin{corollary}\label{cor:equi-upper}
+For every $-1/2\le r<0$ and every $1/1024\le\alpha<1$,
+$F(r,\alpha)<\alpha$.
+\end{corollary}
+\begin{proof}
+The remaining case is $-2/5<r<0$ and $31/32\le\alpha<1$.
+Use $G$ from the five boundary pairs above, continued smoothly to
+$\alpha=1$ by the displayed normal-cdf formula. Then
+$G(r,1)=0$: the cutoff $c_1=0$ makes every row either a
+zero-width normal interval or a cancelling pair of opposite signs.
+Also $G(0,\alpha)=0$ identically.
+
+The program \texttt{upper\_band.cpp} proves
+$\partial_\alpha G<0$ on
+$[-13/32,-1/16]\times[31/32,1]$ in $(r,\alpha)$ and
+$\partial_r\partial_\alpha G>0$ on
+$[-1/16,0]\times[31/32,1]$.
+On the second rectangle integrate the mixed derivative up to $r=0$,
+where $\partial_\alpha G=0$. Thus $\partial_\alpha G<0$ also holds
+there for $r<0$. Integration up to $\alpha=1$ gives $G(r,\alpha)>0$.
+Integrating the Price formula to $r=0$ proves the assertion.
+
+For reproducibility, the program carries the interval enclosures of
+$(f,f_\alpha,f_r,f_{\alpha r})$ through each operation. For a univariate
+function $H$ the fourth component of $H(f)$ is evaluated as
+$H''(f)f_\alpha f_r+H'(f)f_{\alpha r}$. The cutoff derivative is
+$\partial_\alpha c_{k\alpha/3}=-k/(6\phi(c_{k\alpha/3}))$.
+The 564 terminal rectangles cover both strips. Across the weak-correlation
+strip the lowest interval lower endpoint for the mixed derivative exceeds
+$0.0078$; over the other strip the highest interval upper endpoint
+for the level derivative is below $-0.00071$.
+\end{proof}

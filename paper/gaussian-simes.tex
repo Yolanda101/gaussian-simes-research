@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{xcolor,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Two-sided Gaussian Simes tests: three heteroscedastic pairwise comparisons and covariance neighborhoods},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setcounter{tocdepth}{1}
+\title{Two-sided Gaussian Simes tests\\[3pt]
+       \large Three heteroscedastic pairwise comparisons and covariance neighborhoods}
+\author{Research working paper, second version}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove strict Simes control at every testing level for all three
+standardized pairwise differences of independent Gaussian estimates with
+arbitrary known positive variances under a common mean. More generally,
+we cover every trivariate rank-two model with three distinct projection
+lines and nonpositive product of the pairwise correlations. The proof
+combines signed-pair counting, a comparison near coincident lines and
+rational enclosures of a one-dimensional angular integral. We also give
+all-level results on an explicit full-dimensional covariance box and for
+every admissible trivariate equicorrelation, and a uniform upper interval
+for all trivariate covariances. In fixed dimension the validity regions
+include a neighborhood of the closed class of covariances with
+sign-adjusted attractive precision. The general Simes conjecture with
+unrestricted covariance and level remains open.
+\end{abstract}
+
+\section{The global-null question}
+For $Z\sim N_m(0,R)$ with unit marginal variances, let $p_i=2\Phi(-|Z_i|)$, where $\Phi$ is the standard normal cdf and $\overline\Phi=1-\Phi$.
+Write $p_{(1)}\le\cdots\le p_{(m)}$ for the order statistics,
+$c_t=\Phi^{-1}(1-t/2)$, and
+\[
+ F_R(\alpha)=\Pr\!\left(\bigcup_{k=1}^{m}
+             \{p_{(k)}\le k\alpha/m\}\right).
+\]
+The conjecture asks whether $F_R(\alpha)\le\alpha$ for every $m$, every
+positive semidefinite correlation matrix $R$, and every $0<\alpha<1$.
+It concerns the probability of any rejection when every null is true.
+
+The independence identity goes back to Simes~\cite{Simes}. The bivariate
+Gaussian inequality is classical~\cite{SC}, and multivariate total
+positivity is an important sufficient condition~\cite{Sarkar}.
+Zhang~\cite{Zhang} proves covariance-uniform validity for each fixed $m$
+at sufficiently small levels, and for $m=3$ throughout a specified interval
+around $0.05$. We invoke the small-level theorem and its equality
+classification; the estimates approaching level one are given here.
+Yekutieli previously studied the configuration of pairwise comparisons
+in both a technical report~\cite{Yreport} and a journal article~\cite{Y}.
+Corollary 3.5 of the latter gives sufficient threshold conditions.
+We give a separately checkable derivation for three contrasts and
+make no priority claim for this case.
+
+The principal result for independent groups with unequal variances is
+Corollary~\ref{cor:hetero}, with its computer-assisted proof in
+Section~\ref{sec:projective}. Sections 2--6 supply analytic neighborhoods,
+endpoint arguments and a separate certificate for equal variances.
+Section~\ref{sec:attractive} treats a neighborhood of the classical
+positive-dependence class. Section~\ref{sec:equicor} treats negative
+equicorrelation, and Section~\ref{sec:middle-box} gives a positive-definite
+example in which three correlations can vary independently.
+
+\input{independence.tex}
+\input{duplication.tex}
+\input{trivariate.tex}
+\input{trine.tex}
+\input{groups.tex}
+\input{projective.tex}
+\input{attractive.tex}
+\input{equicorrelation.tex}
+\input{equicorrelation-upper.tex}
+\input{equicorrelation-low.tex}
+\input{full_cube.tex}
+\input{cube-lower.tex}
+\input{lower_end.tex}
+
+\section{What remains open}
+The pairwise-comparison theorem treats three linear contrasts of
+rank two. Trivariate positive-definite matrices outside the proved
+families still lack a general all-level comparison, and rank-two
+triples with a positive correlation product are only partially covered. The proof
+of the common upper interval is existential and yields no numerical
+cutoff. In higher dimension, conditioning on one statistic at zero
+leaves an $(m-1)$-dimensional crossing problem at level $(m-1)/m$ after
+standardization. The trivariate argument exploits the all-level bivariate
+theorem at precisely this point. Neither that reduction nor the local
+expansion around independence determines the sign of
+$F_R(\alpha)-\alpha$ at an arbitrary correlation matrix and level.
+
+\appendix
+\input{certificate.tex}
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{Simes} R. J. Simes (1986).
+An improved Bonferroni procedure for multiple tests of significance.
+\emph{Biometrika} 73, 751--754.
+\href{https://doi.org/10.1093/biomet/73.3.751}{doi:10.1093/biomet/73.3.751}.
+\bibitem{SC} E. Samuel-Cahn (1996).
+Is the Simes improved Bonferroni procedure conservative?
+\emph{Biometrika} 83, 928--933.
+\href{https://doi.org/10.1093/biomet/83.4.928}{doi:10.1093/biomet/83.4.928}.
+\bibitem{Sarkar} S. K. Sarkar (1998).
+Some probability inequalities for ordered MTP$_2$ random variables:
+a proof of the Simes conjecture. \emph{Annals of Statistics} 26, 494--504.
+\href{https://doi.org/10.1214/aos/1028144846}{doi:10.1214/aos/1028144846}.
+\bibitem{KarlinRinott} S. Karlin and Y. Rinott (1981).
+Total positivity properties of absolute value multinormal variables with
+applications to confidence interval estimates and related probabilistic
+inequalities. \emph{Annals of Statistics} 9, 1035--1049.
+\href{https://doi.org/10.1214/aos/1176345583}{doi:10.1214/aos/1176345583}.
+\bibitem{Yreport} D. Yekutieli (1999). Technical report 99-07 on the
+Simes procedure for all pairwise comparisons. Tel Aviv University,
+Department of Statistics. Listed in the
+\href{https://www.math.tau.ac.il/~yekutiel/}{author's bibliography}.
+\bibitem{Y} D. Yekutieli (2008). False discovery rate control for
+non-positively regression dependent test statistics. \emph{Journal of
+Statistical Planning and Inference} 138, 405--415.
+\href{https://doi.org/10.1016/j.jspi.2007.06.006}{doi:10.1016/j.jspi.2007.06.006}.
+\bibitem{Zhang} X. Zhang (2026). Exact Simes inequalities for
+two-sided Gaussian tests. Preprint,
+\href{https://arxiv.org/abs/2611.02513v1}{arXiv:2611.02513v1}.
+\end{thebibliography}
+\endgroup
+\end{document}

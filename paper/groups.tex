@@ -1,0 +1,161 @@
+\section{Independent groups of copies and rank-two covariance limits}
+
+For a partition of the $m$ indices into groups, call its equality
+matrix the correlation matrix that is one within each group and zero
+between groups. Changes of signs of individual coordinates are allowed.
+
+\begin{theorem}
+For fixed $m$, every equality matrix has a neighborhood on which the
+two-sided Gaussian Simes inequality holds simultaneously at every level.
+\end{theorem}
+
+\begin{proof}
+We first record the weighted version of the near-independence argument.
+The distinct representatives have positive integer weights summing to
+$m$, and each is counted with that multiplicity in the Simes test.
+There is equality for one representative. For $d\ge2$, consider one
+correlated pair of representatives, with weights $u,v$ and correlation
+$r$; let the other representatives be independent. Write $t=\alpha/m$
+and $t_k=kt$, and use $h(x)=2c_x\phi(c_x)$ as in Section~2.
+Forcing all copies of representative $i$ to zero in the share calculation
+of \eqref{eq:simesidentityshare} multiplies its right side by its weight.
+Indeed, if that group is rejected, all its copies are counted, and forcing
+all of them to zero preserves the last crossing. Given the other $d-2$
+representatives, $R_i^0\ge k$ is again an initial interval in the partner's
+$p$-value. The one-edge computation of Lemma~\ref{lem:simesidentitycoefficient}
+therefore carries over separately for each end of the edge. In particular
+each term in its quadratic deficit is nonnegative. At $k=m$ the interval
+endpoint is $\alpha$ exactly when all $d-2$ background representatives
+have $p$-value at most $\alpha$, and is zero otherwise. Retaining this
+term for the two ends gives the explicit coefficient bound
+\[
+ K_{ij}(\alpha)\ge\frac{(u+v)t}{2}\,\alpha^{d-2}h(\alpha)
+ \left[\frac{h(t_{m-1})}{t_{m-1}}-\frac{h(\alpha)}{\alpha}\right].
+\]
+All other groups have independent representatives and contribute their
+nominal shares. As in Section~2 this lower bound is at least
+$C_{m,a,w}(1-\alpha)$ for $a\le\alpha<1$. Coordinate sign changes
+eliminate mixed quadratic terms. The same third derivative estimate in
+representative dimension gives a total remainder bounded by
+$C'_{m,a,w}(1-\alpha)\|E\|_{\rm F}^3$, since acceptance again requires
+one of the $d$ representatives to have $p$-value above $\alpha$.
+The negative quadratic term dominates whenever the representative
+covariance differs sufficiently little from independence. At exact
+independence each group has its nominal expected share by the forced-group
+calculation. At all smaller levels use Zhang's Theorem~2.1 on the original
+$m$ coordinates, choosing $a>0$ within its range.
+
+Now fix the equality matrix. A singleton-only pattern is covered by the
+near-independence theorem. Otherwise align signs so within-group
+correlations are positive and let $s$ be the largest within-group
+$\sqrt{1-r_{ij}^2}$. When $s=0$ the weighted conclusion just proved
+applies. Assume $s>0$, choose a maximizing pair $(X,Y)$, use $X$ as
+that group's representative, and designate any one representative in
+every other group. Let $E$ denote rejection and $E_0$ rejection after
+replacing every group member by its representative. For $\alpha\ge a$
+put $t=\alpha/m$, $h=1-\alpha$, $b_0=c_\alpha$, $B=c_{(m-1)\alpha/m}$ and
+$g=\min_{[a,1]}(B-b_0)>0$.
+
+If every group has within-group $p$-value spread less than $t$, then
+$E\subseteq E_0$. Indeed, take any $k$ entries witnessing a crossing.
+Let $K\ge k$ be the total population of the groups they touch. For
+$K=k$ all representatives touched already satisfy $P\le kt$. For
+$K>k$ every touched representative satisfies $P<(k+1)t\le Kt$.
+Hence the new vector crosses at rank $K$. On $E\setminus E_0$,
+some group has spread at least $t$, and some representative has
+$p$-value above $\alpha$. A spread at least $t$ implies that a
+within-group Gaussian difference has magnitude at least $t/(2\phi(0))$,
+since $z\mapsto2\overline\Phi(|z|)$ is $2\phi(0)$-Lipschitz.
+Each such difference has standard deviation at most $\sqrt 2s$.
+Conditionally on any standard normal coordinate $Z=z$, its mean has
+magnitude at most $\sqrt 2s|z|$ and its standard deviation is at most
+$\sqrt 2s$. As $b_0\le c_a$ and $t\ge a/m$, the union bound shows
+\[
+ \Pr(E\setminus E_0)\le C h\exp(-c/s^2).
+\]
+Here and below positive constants may depend on $m,a$ and the pattern.
+
+Let $r=\operatorname{Corr}(X,Y)>0$. Given $Y=x$, write $X=rx+sU$
+and let $T_j=\kappa_j x+V_j$ be the other representatives.
+The centered Gaussian vector $(U,V)$ is independent of $Y$. We have
+$U\sim N(0,1)$ and, uniformly in a sufficiently small neighborhood of
+the equality matrix, $\operatorname{Cov}(V)$ has eigenvalues between
+$1/2$ and $2$, and $\max_j|\kappa_j|c_a<g/8$. The probability that
+all $|V_j|$ belong to $(b_0+g/4,b_0+g/2)$ is thus bounded below by a
+positive constant, using the density on the positive box and
+$0\le b_0\le c_a$. For no other representatives the event is vacuous.
+The joint law of $(U,V)$ is invariant under simultaneous negation,
+so half of that event has $U>0$. By the standard normal law of $U$ we
+may restrict further to $u_0<U<L$ for fixed $0<u_0<L$ and retain a
+uniform positive probability. Restrict
+$\max(0,b_0-su_0/4)<Y<b_0$. For small $s$, $(1-r)c_a\le s^2c_a<su_0/2$ and $sL<g/2$, giving
+$b_0<X<b_0+g/2$ and all the other representative magnitudes in
+$(b_0,b_0+5g/8)$. Thus $E_0$ occurs at rank $m$. Its probability is at least $C'\min(s,b_0)\ge C''s h$, because
+$h=2\int_0^{b_0}\phi(z)\,dz\le 2\phi(0)b_0$ and $s,h\le1$.
+Since $|Y|<b_0$, the split sample cannot cross at rank $m$. A crossing
+at a lower rank requires a magnitude at least $B$, and thus a deviation
+of at least $3g/8$ from a representative within its group.
+Conditionally on $|Y|<b_0$ the preceding Gaussian difference estimate
+again bounds the unconditional probability of this exception by
+$C h\exp(-c/s^2)$. Consequently $\Pr(E_0\setminus E)>\Pr(E\setminus E_0)$
+for small positive $s$. The weighted representative vector lies in
+the valid neighborhood of independence, and the covariance-uniform
+small-level theorem covers $0<\alpha\le a$. This proves the assertion.
+\end{proof}
+
+\begin{theorem}
+For each fixed $m$ there exists $a_{m,2}<1$ such that
+$F_R(\alpha)\le\alpha$ for all $a_{m,2}<\alpha<1$ throughout a relative open neighborhood of the
+rank-at-most-two locus in the space of $m\times m$ correlation matrices.
+\end{theorem}
+
+\begin{proof}
+Consider a limiting rank-at-most-two matrix $R$. Group exact duplicate
+$p$-values (including signed copies), choose one representative per group,
+and write $w_i$ for its multiplicity. Equality matrices have already
+been covered. Otherwise there are two distinct representatives of
+correlation strictly between zero and one in absolute value.
+
+For any sequence $R_n\to R$, $\alpha_n\uparrow1$, put $h_n=1-\alpha_n$.
+Slabs $P_i>\alpha_n$ for distinct representatives have pairwise joint
+probability $O(h_n^2)$. Consider a fixed slab and condition on the
+representative's $Z_i=x_n$ with $|x_n|<c_{\alpha_n}$. Under the conditional
+law, its other group members tend to zero in probability in Gaussian
+coordinates. All their $p$-values therefore exceed $(m-1)/m$ with
+probability tending to one. The other coordinates converge in distribution
+to their conditional law under $R$ given $Z_i=0$. Each of these coordinates
+has positive marginal variance, so its $p$-value hits none of the finitely
+many cutoffs $k/m$, $k<m$, with positive probability. Thus the probability
+of acceptance given this slab tends to the probability $q_i$ that all the
+weighted order statistics of the other groups exceed $k/m$ at ranks
+$k=1,\ldots,m-w_i$. To see this directly, the $i$-th representative
+prevents a rank-$m$ crossing, and its siblings cannot contribute to any
+earlier crossing when their $p$-values exceed $(m-1)/m$. The convergence
+is uniform in the conditioning value by the sequential argument.
+Summing the probabilities of acceptance intersected with the
+representative slabs and subtracting the pairwise overlaps yields
+\[
+ \liminf_n \frac{1-F_{R_n}(\alpha_n)}{h_n}\ \ge\ \sum_i q_i .
+\]
+It is important here only to use one slab per group at the limit; almost
+duplicated coordinates could have an intersection probability of order $h_n$.
+
+In rank two the other conditional absolute Gaussian coordinates are
+$s_j|G|$ with $s_j=\sqrt{1-r_{ij}^2}$ and one common $|G|$.
+Ordering the $m-w_i$ coefficients in decreasing order with their
+multiplicities as $s_{(k)}$, we have
+\[
+ q_i=\Pr\left\{|G|<\min_{1\le k\le m-w_i}
+               c_{k/m}/s_{(k)}\right\}.
+\]
+This is at least $w_i/m$, since $s_{(k)}\le1$.
+The inequality is strict if any other group is correlated with $i$:
+at the last rank the denominator is then strictly less than one, and
+at each earlier rank the numerator is strictly larger than
+$c_{(m-w_i)/m}$. Thus $\sum_i q_i>1$ at every nonequality rank-two limit.
+This gives a valid upper-level neighborhood of each such matrix by
+contradiction. The sequence $R_n$ above may have any rank. The compact set of correlation
+matrices of rank at most two therefore has a finite subcover by neighborhoods
+in the full space of correlation matrices. Taking their union and the maximum
+of the finitely many lower cutoffs gives the assertion.
+\end{proof}

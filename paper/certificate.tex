@@ -1,0 +1,42 @@
+\section{Certificate for the intermediate interval}\label{sec:certificate}
+The supplied verifier \texttt{verification/trine\_certificate.py} requires
+Python 3.9 or newer and uses its standard library. It constructs an upper
+bound $U(v)$ on \eqref{eq:trineintegral} at a rational right endpoint $v$.
+If $U(v)<u$, monotonicity gives $F_T(\alpha)\le U(v)<u\le\alpha$
+on the entire interval $[u,v]$. Starting with $[1/4,99/100]$, the
+algorithm bisects every interval that fails this comparison.
+
+The angle is measured in units of $\pi$ and the sector is split into
+2,048 equal cells. On each cell, monotonicity of cosine bounds each
+$d_k$ by its maximum at the appropriate endpoint. For an argument
+$\pi t\in[0,\pi/2]$ we first replace $\pi$ by the smaller $333/106$,
+then bound the cosine from above by its Taylor polynomial through
+degree 12, capped at 1. Rounding up to a multiple of $10^{-9}$
+gives a rational upper bound $D_k$. All cell bounds are positive.
+
+For $w=kv/3$ a floating-point inverse-normal calculation proposes a
+nonnegative candidate $q$ on the $10^{-9}$ grid. It is used only after
+the exact inequality
+\[
+ \frac{7979}{10000}\sum_{j=0}^{16}
+ \frac{(-1)^jq^{2j+1}}{2^j j!(2j+1)}\le 1-w
+\]
+has been verified. The prefactor exceeds $\sqrt{2/\pi}$ and the sum
+upper bounds $\int_0^q e^{-x^2/2}\,dx$ by Taylor's theorem. Consequently
+$q\le c_w$. Failure of the check decreases the candidate, with zero
+always a valid lower bound.
+
+Put $L=32768$. The integer
+$j=\min(16L,\min_k\lfloor Lq_k^2/(2D_k^2)\rfloor)$ gives a cell
+upper bound $e^{-j/L}$ on the integrand. The verifier evaluates an
+upper bound for this exponential with a precomputed integer table.
+Starting from 1, it repeatedly multiplies by
+$1-L^{-1}+(2L^2)^{-1}\ge e^{-1/L}$ and rounds upwards to a multiple
+of $10^{-14}$. Averaging the cell bounds gives $U(v)$. All inequalities
+that certify a bound use integers or rational numbers.
+The run accepted 45 intervals and the smallest of the corresponding
+rational margins $u-U(v)$ was
+\[
+       \frac{18488446327611}{102400000000000000}>0.
+\]
+This margin applies to the indicated intermediate interval.

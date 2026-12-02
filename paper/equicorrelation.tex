@@ -1,0 +1,182 @@
+\section{An explicit middle interval for every trivariate equicorrelation}
+\label{sec:equicor}
+Let $R(r)$ have diagonal one and every off-diagonal entry equal to $r$.
+It is a correlation matrix precisely for $-1/2\le r\le1$. Write
+$F(r,\alpha)=F_{R(r)}(\alpha)$.
+\begin{theorem}\label{thm:equicor}
+For every $1/1024\le\alpha\le31/32$ and every $-1/2\le r<0$,
+$F(r,\alpha)<\alpha$. Moreover $\partial_r F(r,\alpha)>0$
+throughout $-3/8\le r<0$ on this level interval. Together with
+the classical positive-dependence result, the Simes inequality thus
+holds on the stated level interval over the entire equicorrelation family.
+\end{theorem}
+\begin{proof}
+Write $c=c_{\alpha}$, $b=c_{2\alpha/3}$ and $a=c_{\alpha/3}$.
+For $-1/2<r\le0$, put $\sigma^2=(1-r)(1+2r)/(1+r)$ and
+$\beta=r/(1+r)$. Given two coordinates with values $x$ and $sy$,
+where $x,y>0$ and $s=\pm1$, the third has law
+$N(\beta(x+sy),\sigma^2)$. Define
+\[
+ H_s(x,y;l,u)=\exp\!\left(-\frac{x^2+y^2-2srxy}{2(1-r^2)}\right)
+       \Pr\{l<|N(\beta(x+sy),\sigma^2)|<u\}.
+\]
+The five rows $(x,y,l,u,w)$ of the following array define a signed sum
+$G=\sum w(H_+-H_-)$.
+\[
+\begin{array}{ccccc}
+x&y&l&u&w\\\hline
+c&c&c&a&1\\c&b&b&a&-2\\c&a&c&b&-2\\
+b&b&0&c&1\\b&a&0&c&-2
+\end{array}
+\qquad
+ \frac{\partial F}{\partial r}
+       =\frac{3}{\pi\sqrt{1-r^2}}G(r,\alpha).
+\]
+Here is a derivation of the derivative formula. Differentiate the
+positive-definite Gaussian density $f_r$ using
+$\partial_r f_r=\sum_{i<j}\partial_{ij} f_r$; for instance the two
+sides have identical Fourier transforms. Integrating by parts on each
+rectangular cell gives the mixed jumps of the rejection indicator as
+weights on pairs of threshold faces. Code the absolute coordinate by
+$0,1,2,3$ in the four consecutive intervals cut by $c,b,a$. A vector
+rejects if any code is 3, at least two codes are at least 2, or all
+codes are at least 1. Taking the successive mixed differences in the
+first two codes gives the five rows above, including a factor of two
+when the thresholds differ. The pair $(a,a)$ has zero mixed jump.
+Changing the sign of one threshold face reverses its jump, yielding
+the difference $H_+-H_-$. Simultaneous sign reversal contributes a
+factor of two; the coordinate pairs contribute a factor of three.
+Gaussian tails justify the boundary integrations at infinity.
+
+The accompanying interval-arithmetic verifier certifies two statements.
+First $G>0$ on the rectangular range
+$1/1024\le\alpha\le31/32$, $-3/8\le r<0$. It encloses $G$ directly on the strip $-3/8\le r\le-1/16$.
+On a separate covering of $-1/16\le r\le0$ it bounds $\partial_rG$
+strictly above by a negative number on each rectangle. Integrating to
+$r=0$ gives $G>0$ there for $r<0$, since $G(0,\alpha)=0$. Adaptive dyadic subdivision covers
+each parameter, including the box edges. Since $F(0,\alpha)=\alpha$,
+this proves the assertion down to $r=-3/8$.
+
+The second check integrates $G(t,\alpha)/\sqrt{1-t^2}$ from $r$ to
+$-1/8$. On each level interval it sums lower bounds on adjacent
+correlation cells, moving toward $-1/2$. For a cell of width $d$
+with interval lower bound $L$ on the integrand, the total at its
+right endpoint plus $\min(0,dL)$ bounds every partial sum within
+that cell from below. The verifier certifies strict positivity for
+every partial integral with $-1/2\le r\le-3/8$. At the terminal
+cell a conditional interval probability is enclosed by $[0,1]$
+if the lower standard deviation bound reaches zero. This applies
+for every interior point of that cell. The derivative is bounded
+up to the endpoint by the displayed formula, and the Gaussian
+rejection probability is continuous at $r=-1/2$ because the
+threshold faces have zero marginal probability. Integration and
+passage to the endpoint therefore complete the negative-correlation proof.
+
+For $0\le r<1$ the inverse equicorrelation matrix has nonpositive
+off-diagonal entries. The folded Gaussian is MTP$_2$ in this case,
+and the usual Simes inequality follows; see \cite{Sarkar} and
+\cite[Section 3.1]{Zhang}. At $r=1$ all $p$-values coincide.
+\end{proof}
+
+The file \texttt{equicorrelation.cpp} implements these finite checks
+in C++17. Each outward enclosure uses IEEE binary64 elementary
+operations and the adjacent representable value on either side.
+The verifier uses a correctly rounded square root and requires
+floating-point contraction to be disabled. MPFR with directed rounding
+bounds the exponential, error function and $\pi$. A monotone table
+on the grid $2^{-14}\mathbb Z$ gives outward enclosures for the
+exponential and error function at interval endpoints. Each quantile
+is bracketed by bisection against directed error-function values.
+Derivatives of elementary operations use interval forward
+differentiation. All subdivision and integration nodes are dyadic.
+
+\begin{theorem}\label{thm:negative-all}
+For every $-1/2\le r\le-2/5$ one has $F(r,\alpha)<\alpha$ for every
+$0<\alpha<1$.
+\end{theorem}
+\begin{proof}
+We close the two ends of Theorem~\ref{thm:equicor}. Write $q=-r$,
+$s=\sqrt{1-q^2}$, $t=\alpha/3$, $x=c_\alpha$,
+$a=c_t$, $b=c_{2t}$ and $d=c_{t/2}$.
+
+\emph{Small levels.} Call a $p$-value high when it is at most $t$,
+and middle when it belongs to $(t,2t]$. Let $N$ count high coordinates
+and let $N_{MM}$ and $N_{HH}$ count unordered pairs of the indicated
+types. For the rejection indicator $S$,
+\[
+ S\le N+N_{MM}-N_{HH}+\mathbf1\{p_i\le\alpha\ \text{for all }i\}.
+\]
+If at most two values are at most $\alpha$, this is the exact two-rank
+counting identity. If all three are at most $\alpha$, the remaining
+count is nonnegative since $N-\binom N2\ge0$ for $0\le N\le3$.
+With $J$ the two-coordinate $p$-value cdf, it follows that
+\[
+ F(r,\alpha)\le\alpha-3D+\Pr(\min_i|Z_i|\ge x),\qquad
+ D=2J(t,2t)-J(2t,2t).
+\]
+At least two of three signed observations have the same sign. A union
+bound on the pair and its sign gives
+$\Pr(\min_i|Z_i|\ge x)\le6\bar\Phi(x\sqrt{2/(1-q)})
+\le6\phi(1.8x)/(1.8x)$ by the normal Mills bound.
+
+To lower bound $D$, put $k(z)=\Pr(|N(qz,s^2)|\ge b)$.
+For $z\ge0$ this is increasing. Uniformity of the first $p$-value
+therefore gives
+\[
+ D=\int_0^t[k(c_v)-k(c_{v+t})]dv
+ \ \ge\ \tfrac t2[k(d)-k(a)].
+\]
+We give the estimates for $x\ge3$. Shifting the normal tail
+shows $a\le x+(\log3)/x$, $d\le x+(\log6)/x$, and
+$b\le x+\log(3/2)/x$. Further,
+$d-a\ge \bar\Phi(a)/(2\phi(a))\ge1/(3a)$ by the lower Mills
+bound. For $a\le z\le d$,
+\[
+ 0\le(b-qz)/s\le\sqrt{3/7}\,x+\frac{0.41}{(\sqrt{3}/2)x}
+                  <0.72x .
+\]
+The first inequality uses $q d\le (x+1.8/x)/2<x$.
+Differentiating the folded tail now gives
+\[
+ k'(z)=\frac q{s}\phi((b-qz)/s)
+                 (1-e^{-2bqz/s^2})\ge0.39\phi(0.72x).
+\]
+Here $q\ge0.4$ and $2bqz/s^2\ge0.8x^2$. Using $a<1.123x$
+yields $3D\ge0.05\alpha\phi(0.72x)/x$.
+Since $\alpha\ge2x\phi(x)/(1+x^2)$, the ratio of this bound to
+$6\phi(1.8x)/(1.8x)$ is at least
+\[
+ \frac{0.03}{\sqrt{2\pi}}\,\frac{x}{1+x^2}\exp(0.8608x^2)>1
+ \qquad(x\ge3).
+\]
+The expression exceeds one at 3 and its logarithmic derivative is
+positive thereafter. The lower Mills bound also gives
+$2\bar\Phi(3)>1/1024$. Thus the estimates cover $\alpha\le1/1024$.
+
+\emph{Large levels.} Put $h=1-\alpha\le1/32$ and
+$\gamma=2/3-7h/6$. Here $x=c_{1-h}<0.04$, as follows by integrating
+$e^{-z^2/2}\ge1-z^2/2$ on $[0,0.04]$. The following two inequalities
+hold throughout this interval for $k=1,2$:
+\[
+ \sqrt{1-q^2}\,c_{k\gamma/2}+qx<c_{k(1-h)/3}.
+\]
+Indeed the left side decreases with $q$ on $[2/5,1/2]$, since
+$c_{k\gamma/2}\ge c_{2/3}>0.4$ and $x<0.04$. For $q=2/5$ this is a
+one-variable check. Dividing $[0,1/32]$ into 64 equal intervals,
+the verifier uses monotone quantile enclosures for each term. The
+smallest certified lower bound on the right side minus the left side
+exceeds $0.00219$.
+
+Inside the slab $|Z_i|<x$, the remaining coordinates conditionally
+have the form $-q Z_i+sW_j$ with standard Gaussian marginals $W_j$
+and arbitrary bivariate correlation. Bivariate Simes acceptance at
+level $\gamma$ for the two $W_j$ guarantees acceptance of the three
+original tests, by the two threshold inequalities and the slab
+condition. The bivariate theorem thus gives probability at least
+$h(1-\gamma)$ for acceptance intersected with each slab.
+Two slabs overlap with probability at most
+$4x^2/(2\pi s)\le h^2 e^{x^2}/s<(7/6)h^2$. Here
+$h\ge2x\phi(x)$ and $s\ge\sqrt3/2$. Summing the three slab probabilities
+and subtracting the pairwise overlaps gives acceptance probability
+strictly greater than $3h(1-\gamma)-3(7/6)h^2=h$.
+\end{proof}

@@ -1,0 +1,139 @@
+\section{One covariance neighborhood for every testing level}
+\label{sec:simesindependence}
+
+Write $F_R(\alpha)$ for the rejection probability under the global null, with
+unit marginal variances and correlation matrix $R$. The correlations may
+have either sign. The radius can depend on the number of tests.
+\begin{theorem}\label{thm:simesuniformidentity}
+For every integer $m\ge2$ there is a number $\eta_m>0$ such that, whenever
+$0<\|R-I_m\|_{\mathrm F}<\eta_m$,
+\[
+                 F_R(\alpha)<\alpha\qquad(0<\alpha<1).
+\]
+For each $a\in(0,1)$ the conclusion on $a\le\alpha<1$ follows from the
+estimates below alone. The extension to all smaller levels uses the
+covariance-uniform small-level theorem of Zhang~\cite{Zhang}.
+\end{theorem}
+
+To compute the quadratic term, write $c=\alpha/m$, $t_k=kc$,
+$z_t=\Phi^{-1}(1-t/2)$ and $h(t)=2z_t\phi(z_t)$ for $0<t<1$;
+put $h(0)=h(1)=0$. Here $\Phi$ and $\phi$ denote the standard normal
+distribution and density. For a vector of $p$-values, let its step-up
+count be the largest $k$ with $p_{(k)}\le t_k$, or zero if there is none.
+
+\begin{lemma}\label{lem:simesidentitycoefficient}
+For fixed $m\ge2$ and $0<\alpha<1$, the expansion at independence is
+\[
+ F_{I_m+E}(\alpha)=\alpha-K_m(\alpha)\sum_{i<j}E_{ij}^2
+                        +O_{m,\alpha}(\|E\|_{\mathrm F}^3),
+\]
+for symmetric $E$ with zero diagonal. Its coefficient satisfies
+\begin{equation}\label{eq:simesidentityklower}
+ K_m(\alpha)\ \ge c\,\alpha^{m-2}h(\alpha)
+ \left(\frac{h(t_{m-1})}{t_{m-1}}-\frac{h(\alpha)}{\alpha}\right)>0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For coordinate $i$, replace $p_i$ by zero and denote the resulting count
+by $R_i^0\ge1$. Coordinate $i$ is rejected precisely when
+$p_i\le t_{R_i^0}$, in which case the original count equals $R_i^0$.
+Indeed, forcing a coordinate to zero can only increase the count, and
+restoring a value at or below the last crossing preserves that crossing.
+Conversely, if $i$ was originally rejected, forcing it to zero does not
+change the count at any higher threshold. When the original count equals
+$k>0$, exactly $k$ coordinates are rejected. The rejection indicator
+therefore equals the sum of the shares
+$\mathbf 1\{p_i\le t_{R_i^0}\}/R_i^0$. Marginal uniformity and
+telescoping give the expectation of each share.
+Writing $Q_{ik}(t)=\Pr(R_i^0\ge k\mid p_i\le t)$, the identity becomes
+\begin{equation}
+ \sum_{k=1}^{m}\frac{\Pr(p_i\le t_k,R_i^0=k)}{k}
+ =c\left[1+\sum_{k=2}^m
+      \big\{Q_{ik}(t_k)-Q_{ik}(t_{k-1})\big\}\right].
+ \label{eq:simesidentityshare}
+\end{equation}
+In particular an independent coordinate contributes $c$, and
+$F_{I_m}(\alpha)=mc=\alpha$.
+
+Suppose only coordinates $i,j$ have nonzero correlation $r$. Given
+the other $m-2$ independent uniforms and the replacement $p_i=0$,
+the event $R_i^0\ge k$ is decreasing as a function of $p_j$. It is an
+initial interval ending at some $B_k$, a function of the other uniforms.
+The conventions $B_k=0$ and $B_k=1$ include the empty and full events
+up to null sets. All other endpoints belong to $\{t_1,\ldots,t_m\}$.
+Let $J_r(t,b)=\Pr(p_i\le t,p_j\le b)$. At independence
+\[
+ J_r(t,b)=tb+\tfrac12r^2 h(t)h(b)+O(r^4).
+\]
+For example, differentiating the bivariate normal density at zero
+correlation gives second derivative
+$(x^2-1)(y^2-1)\phi(x)\phi(y)$. Its integral over $|x|\ge z_t$ in the
+first coordinate gives $2z_t\phi(z_t)$ by integration by parts. The
+folded probability is even in $r$ and the fourth derivative is integrably
+bounded near zero, giving the displayed remainder. Substituting
+$\mathbb E[J_r(t,B_k)/t]$ for the corresponding conditional probabilities
+in~\eqref{eq:simesidentityshare}, and summing the two affected shares,
+gives $F_R(\alpha)=\alpha-r^2K_m(\alpha)+O(r^4)$ with
+\[
+ K_m(\alpha)=c\sum_{k=2}^m
+ \left(\frac{h(t_{k-1})}{t_{k-1}}-\frac{h(t_k)}{t_k}\right)
+                  \mathbb E h(B_k).
+\]
+The function $h(t)/t$ is strictly decreasing: it is
+$\mathbb E[Z^2-1\mid |Z|\ge z_t]$ for $Z\sim N(0,1)$, and enlarging the
+tail event adds smaller values of $Z^2$. Every summand is nonnegative.
+For $k=m$, the other $m-2$ uniforms must all be at most $\alpha$. In
+that event $B_m=\alpha$, and otherwise $B_m=0$.
+Keeping this summand proves~\eqref{eq:simesidentityklower}.
+
+The Gaussian density is differentiable to every fixed order in the
+off-diagonal entries near $I_m$, with integrable majorants for each
+derivative. The derivatives of $F_R(\alpha)$ may thus be calculated under
+the integral. Coordinate sign changes preserve the rejection event and
+send $E_{ij}$ to $s_i s_j E_{ij}$, with each $s_i\in\{-1,1\}$.
+Each linear monomial and each product of two distinct off-diagonal
+entries has a coordinate sign change reversing its sign. Their Taylor
+coefficients vanish. Coordinate permutations identify the coefficients
+of all squares with the one just computed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:simesuniformidentity}]
+Fix $a\in(0,1)$. Since $1-t=2\int_0^{z_t}\phi(u)\,du$, we have
+$h(t)/(1-t)\to1$ as $t\uparrow1$. The explicit right side
+of~\eqref{eq:simesidentityklower}, divided by $1-\alpha$, is positive
+and continuous on $[a,1)$ and tends at the right endpoint to
+\[
+ \frac{1}{m}\,\frac{h((m-1)/m)}{(m-1)/m}>0.
+\]
+Consequently $K_m(\alpha)\ge b_{m,a}(1-\alpha)$ on $[a,1)$ for
+some $b_{m,a}>0$.
+
+The Taylor remainder has the same factor $1-\alpha$. Indeed, put
+$e=\|E\|_{\mathrm F}\le1/2$ and $H=E/e$ when $e>0$. For $0\le s\le1/2$
+the eigenvalues of $I_m+sH$ are between $1/2$ and $3/2$. Differentiating
+the Gaussian density $f_s$ in $s$ three times, the determinant prefactor
+and the derivatives of $(I_m+sH)^{-1}$ are bounded in terms of $m$.
+The resulting bound is
+\[
+ |\partial_s^3 f_s(x)|\le C_m(1+\|x\|_2^6)\exp(-\|x\|_2^2/3).
+\]
+The acceptance event requires $p_{(m)}>\alpha$ and is contained in
+$\bigcup_{i=1}^m\{|x_i|< z_\alpha\}$. Integrating the last bound over
+this union gives $O_m(z_\alpha)$: the integral over all other coordinates
+is bounded uniformly in the remaining coordinate. Also
+$1-\alpha=2\int_0^{z_\alpha}\phi(u)\,du\ge2z_\alpha\phi(z_a)$ for
+$\alpha\ge a$. Taylor's theorem for acceptance, followed by taking its
+complement, now gives a remainder of magnitude at most
+$C_{m,a}(1-\alpha)e^3$. As $\sum_{i<j}E_{ij}^2=e^2/2$, a radius
+depending on $m,a$ ensures strict conservativeness throughout $[a,1)$.
+
+Finally choose $a>0$ below the fixed-$m$ cutoff in Zhang's Theorem~2.1
+\cite{Zhang}. Below this cutoff equality requires independent groups
+whose $p$-values coincide within each group. In a positive-definite
+neighborhood of $I_m$ all group sizes must be one, and independence of
+the two-sided Gaussian $p$-values forces zero correlations
+(equivalently, $\operatorname{Cov}(Z_i^2,Z_j^2)=2R_{ij}^2$).
+Hence every other matrix in the neighborhood has strict inequality at
+all the smaller levels as well.
+\end{proof}

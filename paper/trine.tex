@@ -1,0 +1,102 @@
+\section{Three pairwise comparisons at every level}
+Let $X_1,X_2,X_3$ be independent standard normals and take
+\[
+ (Z_1,Z_2,Z_3)
+   =2^{-1/2}(X_1-X_2,\;X_2-X_3,\;X_3-X_1).
+\]
+All three correlations are $-1/2$. Denote this rank-two matrix by $T$.
+In this section put $a=c_{\alpha/3}$, $b=c_{2\alpha/3}$,
+$c=c_\alpha$, and $G(x)=2\Phi(x)-1$ for $x\ge0$.
+\begin{theorem}\label{thm:trine}
+For every $0<\alpha<1$, $F_T(\alpha)<\alpha$.
+\end{theorem}
+
+\begin{proof}
+\emph{Small levels.} Suppose $0<\alpha\le1/4$. Then $c>1$, since
+$G(1)\le\sqrt{2/\pi}(1-1/6+1/40)<3/4$.
+Shifting the variable of integration by $x$ gives
+$\overline\Phi(2x)\le e^{-3x^2/2}\overline\Phi(x)$ for $x\ge1$.
+Consequently $2c>a$. The largest of $|Z_1|,|Z_2|,|Z_3|$ equals the sum
+of the other two, since $Z_1+Z_2+Z_3=0$. A crossing at rank three
+therefore implies a crossing at rank one.
+
+Call an absolute value high if it is at least $a$, and middle if it
+belongs to $[b,a)$. Write $N$ for the number of high values. Almost
+surely, the two largest values have opposite signs. Hence
+$N-\mathbf1_{\{N>0\}}$ is exactly the number of unordered
+opposite-sign high pairs. Indeed, two high coordinates give one such pair,
+and three high coordinates give two. On the other hand a rejection with
+$N=0$ requires an opposite-sign middle pair. Since $\mathbb EN=\alpha$,
+it suffices to prove that the expected number of opposite-sign high pairs
+strictly exceeds that of opposite-sign middle pairs.
+
+For each ordered sign orientation use $U=Z_i$, $V=-Z_j$, $i\ne j$.
+This pair is exchangeable with correlation $1/2$.
+Let $H=[a,\infty)$, $M=[b,a)$. They have equal positive marginal
+probabilities. Exchangeability cancels the two mixed terms in
+\begin{align*}
+ &\Pr(U\in H,V\in H)-\Pr(U\in M,V\in M)\\
+ &\qquad=\Pr(U\in H,V\ge b)-\Pr(U\in M,V\ge b)>0.
+\end{align*}
+Strictness follows because $\Pr(V\ge b\mid U=u)$ is strictly
+increasing. Summing over $i\ne j$ counts each qualifying opposite-sign
+pair once.
+
+\emph{Intermediate levels.} Represent the three coordinates as projections
+of a standard bivariate normal on three unit vectors at angles $0,2\pi/3$
+and $4\pi/3$. Its angle is uniform, independent of its Rayleigh radius.
+After reflections and rotations, its ordered absolute unit projections
+on $0\le\theta\le\pi/6$ are
+\[
+ d_1=\cos\theta,\quad d_2=\cos(\pi/3-\theta),\quad
+ d_3=\cos(\pi/3+\theta).
+\]
+Conditioning on the angle and integrating the radial tail gives
+\begin{equation}\label{eq:trineintegral}
+ F_T(\alpha)=\frac{6}{\pi}\int_0^{\pi/6}
+   \exp\!\left[-\tfrac12\min_{1\le k\le3}
+           \left(\frac{c_{k\alpha/3}}{d_k(\theta)}\right)^2\right]d\theta ,
+\end{equation}
+with a positive number divided by zero interpreted as $+\infty$.
+The finite certificate in Appendix~\ref{sec:certificate} proves
+$F_T(\alpha)<\alpha$ throughout $[1/4,99/100]$.
+
+\emph{Large levels.} Let $99/100\le\alpha<1$ and $h=1-\alpha$.
+Here $c<0.013$ and $b>0.43$. For explicit checks, $G(0.013)\ge
+0.79(0.013-0.013^3/6)>0.01$, and $G(0.43)\le
+0.798(0.43-0.43^3/6+0.43^5/40)<1/3$. These bounds follow by
+integrating Taylor bounds for $e^{-x^2/2}$. Given $Z_i=x$, the
+other two coordinates have the joint law
+$-x/2\pm(\sqrt{3}/2)V$ with $V\sim N(0,1)$. If $|x|<c$ and
+$0.024<|V|<0.48$, both other absolute coordinates lie strictly between
+$c$ and $b$. Indeed $0.86(0.024)-0.0065>0.013$ and
+$0.87(0.48)+0.0065<0.43$. Thus the Simes test accepts. The three
+events constructed in this way are disjoint: each specifies the unique
+absolute coordinate below $c$. Their individual probabilities equal
+$h[G(0.48)-G(0.024)]$. The bracket exceeds
+$0.79(0.48-0.48^3/6-0.024)>1/3$.
+The acceptance probability therefore exceeds $h$.
+\end{proof}
+
+\begin{corollary}\label{cor:trine}
+There exists $\delta>0$ such that every $3\times3$ correlation matrix
+$R$ with $\|R-T\|_{\rm F}<\delta$ satisfies $F_R(\alpha)<\alpha$
+at every $0<\alpha<1$. This includes positive-definite matrices.
+\end{corollary}
+\begin{proof}
+Zhang's small-level theorem supplies a common interval at zero.
+Its equality set consists of independent groups of signed copies, so it
+is disjoint from a sufficiently small neighborhood of $T$.
+At the other endpoint the slab limit in the proof of
+Theorem~\ref{thm:upperthree} is strictly greater than one at $T$.
+In fact its value is $3G(2c_{2/3}/\sqrt3)>1$.
+This yields strictness on a common upper interval in a neighborhood of $T$.
+On the remaining compact interval $F_R(\alpha)$ is jointly continuous
+in $R,\alpha$, also at singular $R$: Gaussian laws converge weakly as their
+covariances converge, and threshold boundaries lie in a finite union of
+coordinate hyperplanes of zero marginal probability. By
+Theorem~\ref{thm:trine} the minimum of $\alpha-F_T(\alpha)$ on this compact
+interval is positive. Shrinking the neighborhood proves the claim.
+The matrices $(1-\epsilon)T+\epsilon I_3$ for small $\epsilon>0$
+are positive definite.
+\end{proof}

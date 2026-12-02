@@ -1,0 +1,111 @@
+\section{A covariance-uniform upper interval for three tests}
+\begin{theorem}\label{thm:upperthree}
+There exists $a_\star<1$ such that, for all $3\times3$ correlation
+matrices $R$ and all $a_\star<\alpha<1$, $F_R(\alpha)\le\alpha$.
+\end{theorem}
+
+\begin{proof}
+We show that every correlation matrix has a neighborhood on which the
+inequality holds for levels in a common upper interval. A finite
+subcover then suffices. We use the all-level neighborhoods of
+independence and complete duplication proved above.
+
+First consider a matrix $R$ with $|R_{ij}|<1$ for all $i\ne j$.
+Write $h=1-\alpha$, $c_v=\Phi^{-1}(1-v/2)$, and
+$P_j=2\overline\Phi(|Z_j|)$. For each $i$, let $q_i(R)$ be the
+probability that the smaller of the remaining two $p$-values exceeds
+$1/3$ and the larger exceeds $2/3$, conditionally on $Z_i=0$.
+For any $R_n\to R$ and $h_n\downarrow0$,
+\[
+ \frac{1-F_{R_n}(1-h_n)}{h_n}\longrightarrow
+   \sum_{i=1}^3 q_i(R).
+\]
+Indeed, acceptance requires at least one $P_i>1-h_n$.
+Pairwise intersections of those slabs have probability $O(h_n^2)$
+uniformly along the sequence by the bounded bivariate densities.
+Inside the $i$-th slab, acceptance is equivalent to the remaining
+two ordered $p$-values exceeding $(1-h_n)/3$ and $2(1-h_n)/3$,
+respectively. The conditional Gaussian distributions given
+$Z_i=x_n$, for any $|x_n|<c_{1-h_n}$, converge weakly to the
+one given $Z_i=0$ under $R$. Each limiting marginal has positive
+variance, so the boundary of the limiting two-coordinate event has
+probability zero. This proves uniform convergence over the slab
+(otherwise select a violating sequence $x_n$) and the claimed limit.
+
+The conditional standard deviations of the remaining coordinates are
+$\sqrt{1-R_{ij}^2}\le1$. After division by them, the bivariate Simes
+inequality at level $2/3$ gives acceptance probability at least
+$1/3$. Multiplication back by the standard deviations enlarges
+acceptance. In full rank the enlargement is strict if one of these
+standard deviations $s_j$ is smaller than one: choose the
+standardized $j$-th absolute coordinate in $(c_{1/3},c_{1/3}/s_j)$
+and the other coordinate sufficiently close to zero. This open
+rectangle has positive probability. In rank two the conditional
+standardized absolute coordinates equal the same $|G|$ almost surely.
+Acceptance after contraction occurs for
+\[
+ |G|<\min\{c_{1/3}/\max(s_j,s_k),\ c_{2/3}/\min(s_j,s_k)\}.
+\]
+This bound strictly exceeds $c_{2/3}$ if either standard deviation is
+smaller than one. Consequently, for $R\ne I$ at least one $q_i(R)>1/3$
+and every other $q_i(R)\ge1/3$. The sequential limit proves the desired
+local uniformity.
+
+It remains to consider a matrix having exactly one perfect pair. Change
+signs and permute coordinates so that this pair is positively correlated.
+In a neighborhood of the matrix write $(X,Y,W)$ for the coordinates,
+$r=\operatorname{Corr}(X,Y)>0$, $s=\sqrt{1-r^2}$ and
+$\kappa=\operatorname{Corr}(Y,W)$, with $|\kappa|\le\kappa_0<1$.
+Let $E$ be rejection for $(X,Y,W)$, and $E_0$ rejection for the
+contracted vector $(X,X,W)$. The latter has probability at most
+$\alpha$: its two distinct absolute Gaussian coordinates are
+positively regression dependent, which proves the weighted two-group
+Simes inequality; equivalently use the two-group base case in
+\cite[Appendix A.6]{Zhang}. In particular $s=0$ needs no comparison.
+
+In what follows let $t=\alpha/3$, $h=1-\alpha$, $b=c_\alpha$, with
+$1/2\le\alpha<1$. Set
+\[
+ g=\min_{1/2\le\alpha\le1}\min\{c_{2t}-b,\ c_t-c_{2t}\}>0.
+\]
+If $E\setminus E_0$ occurs and $P_W\le\alpha$, then $P_X>\alpha$
+and $P_Y\le2t$: otherwise the contracted vector already rejects
+or the split vector cannot reject. If $P_W>\alpha$, then
+$P_X>2t$ and $P_Y\le t$. In the first case $|X|<b$ and
+$|Y|\ge c_{2t}$, while in the second $|W|<b$ and $|Y-X|\ge g$.
+Conditionally on $X=x$ the mean of $Y$ has magnitude at most $|x|$,
+and its standard deviation is $s$. Conditionally on $W=w$ the mean
+of $Y-X$ has magnitude at most $\sqrt{2(1-r)}\,|w|$ by Cauchy--Schwarz,
+and its standard deviation is at most $\sqrt{2(1-r)}\le\sqrt2 s$.
+For all sufficiently small $s>0$, uniformly over the stated levels,
+\[
+ \Pr(E\setminus E_0)\le4h\exp\{-g^2/(16s^2)\}.
+\]
+
+We give a lower bound for $\Pr(E_0\setminus E)$. Given $Y=x$, write
+$X=rx+sU$, $W=\kappa x+V$, where $(U,V)$ is a centered jointly
+Gaussian pair independent of $Y$, with variances $1$ and $1-\kappa^2$.
+For $0\le b\le c_{1/2}$ and $|\kappa|\le\kappa_0$, the probability of
+$b+g/4<|V|<b+g/2$ is bounded below by a number $p>0$, by continuity
+on a compact set of positive variances. Joint symmetry gives exactly
+half of this event with $U>0$, even when the pair is singular. Choose
+$u>0$ small and $L>u$ large so that the normal probabilities of
+$0<U<u$ and $U>L$ sum to at most $p/4$. The event with
+$u\le U\le L$ therefore has probability at least $p/4$.
+
+Take $\alpha$ sufficiently close to one that $\kappa_0 b<g/8$, and
+restrict $Y=x$ to $\max(0,b-su/4)<x<b$. Then
+$b<|W|<c_{2t}$ on the event just constructed.
+Also $b<X<c_{2t}$ for all sufficiently small $s>0$: use
+$1-r\le s^2$, $b\le c_{1/2}$ and $sL<g$.
+Thus $P_X$ and $P_W$ both lie in $(2t,\alpha)$, while $P_Y>\alpha$.
+The contracted vector rejects at rank three, and the split vector
+accepts. Since $\phi(x)\ge\phi(c_{1/2})$ on the integration interval,
+the loss is at least $C\min(s,b)\ge Csh$ for some
+$C=C(\kappa_0)>0$. Here $b\ge h$, by $h=2\int_0^b\phi(z)\,dz$
+and $2\phi(0)<1$. This loss exceeds the previous upper bound on the
+gain for all sufficiently small $s>0$. It follows that
+$\Pr(E)\le\Pr(E_0)\le\alpha$ in the required neighborhood.
+Every remaining perfect-pair configuration is a signed copy of
+complete duplication and is covered by the preceding theorem.
+\end{proof}

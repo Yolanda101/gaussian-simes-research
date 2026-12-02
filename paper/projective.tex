@@ -1,0 +1,244 @@
+\section{All three pairwise comparisons with unequal known variances}
+\label{sec:projective}
+Let $G$ be a standard bivariate normal. For three unit vectors $u_i$ in
+the plane, set $Z_i=u_i^T G$. Since the tests use $|Z_i|$, the directions
+are lines modulo $\pi$. Their three consecutive angular gaps sum to $\pi$.
+
+\begin{theorem}\label{thm:obtuse}
+For three distinct projection lines, suppose each consecutive gap is at
+most $\pi/2$. Then $F_R(\alpha)<\alpha$ at every $0<\alpha<1$.
+Equivalently, for distinct lines the product $R_{12}R_{13}R_{23}$ is nonpositive.
+Indeed this product equals $-\cos A\cos B\cos C$ for gaps $A,B,C$,
+and at most one gap can exceed a right angle.
+On the closure of this class the weak inequality holds. The only added
+configuration has two coincident lines and a perpendicular third line;
+it gives equality.
+\end{theorem}
+
+\begin{corollary}\label{cor:hetero}
+Let $X_i\sim N(\mu,v_i)$ be independent for $i=1,2,3$, with arbitrary
+known $v_i>0$. Set $Z_{ij}=(X_i-X_j)/\sqrt{v_i+v_j}$. Ordinary
+two-sided Simes applied to the three pairwise differences has global-null
+rejection probability strictly below $\alpha$ at every $0<\alpha<1$.
+\end{corollary}
+\begin{proof}
+Orient the contrasts cyclically as $Z_{12},Z_{23},Z_{31}$. Their positive
+linear dependence gives rank two, and each pair has correlation
+$-v_j/\sqrt{(v_i+v_j)(v_j+v_k)}$ with the shared index denoted by $j$.
+In a planar representation the three directed angles between consecutive
+oriented vectors are all at least $\pi/2$ and less than $\pi$. The three
+projective gaps are the supplements of those angles, in some order.
+Hence Theorem~\ref{thm:obtuse} applies. The variance in this formula is that
+of each independent estimate of its group mean.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.105cm,y=0.052cm,font=\small]
+\fill[gray!12] (0,0)--(0,90)--(60,60)--cycle;
+\fill[teal!35] (0,90)--(45,45)--(60,60)--cycle;
+\draw[gray!75] (0,0)--(0,90)--(60,60)--cycle;
+\draw[teal!70!black,thick] (0,90)--(45,45)--(60,60)--cycle;
+\draw[->] (0,0)--(67,0) node[right] {$x$};
+\draw[->] (0,0)--(0,99) node[above] {$y$};
+\foreach \i in {0,15,30,45,60} {\draw (\i,0)--(\i,-1.3) node[below]{\scriptsize\i};}
+\foreach \i in {30,60,90} {\draw (0,\i)--(-0.65,\i) node[left]{\scriptsize\i};}
+\node at (29,68) {\scriptsize all levels};
+\node[gray!75!black] at (19,42) {\scriptsize positive product};
+\end{tikzpicture}
+\caption{Three ordered projective gaps, in degrees. The two axes give
+the smallest gap $x$ and the middle gap $y$. The shaded upper triangle
+is the region $180-x-y\le90$ covered by Theorem~\ref{thm:obtuse}.
+Its vertex $(0,90)$ gives equality.}
+\end{figure}
+
+We prove the theorem by splitting on the minimum gap $\delta$.
+All mathematical estimates that use decimal constants use the displayed
+terminating decimals as rational numbers.
+For gaps $A,B,C\le\pi/2$, consecutive representatives with angles
+$0,A,A+B$ can be oriented with signs $+,-,+$ so their correlations are
+$-\cos A,-\cos B,-\cos C$. They satisfy a positive linear dependence
+with weights proportional to the sines of the opposing gaps, by the
+two-dimensional determinant identity. For the least ratio $K$ of the
+sum of two weights to the third, if $H$ is the greatest gap then
+\[
+ K=\frac{\sin\delta+\sin(H+\delta)}{\sin H}
+   =\cos\delta+\cot(H/2)\sin\delta
+   \ge\cos\delta+\sin\delta>1.
+\]
+Thus two same-sign magnitudes above $t$ force the opposite-sign magnitude
+to be at least $Kt$. With $a=c_{\alpha/3}, b=c_{2\alpha/3}$ and
+$c=c_\alpha$, the signed-pair argument of Theorem~\ref{thm:trine} proves
+strict validity whenever $Kc\ge a$. In detail, the rank-three crossing
+then implies rank one, the excess high count equals the opposite-sign
+high-pair count, and a rank-two increment requires an opposite-sign
+middle pair. For each pair and each orientation the high square has
+probability at least that of the middle square, strictly for a nonzero
+oriented correlation. At least one such pair exists.
+
+\subsection{Minimum gap from 30 to 60 degrees}
+For any two gaps $A,B$ here, $\sin A+\sin B\ge(1+\sqrt3)/2$:
+reduce their sum to $\pi/2$ with both at least $\pi/6$, then apply
+concavity on $[\pi/6,\pi/3]$. Each denominator is at most one.
+For $\alpha\le1/10$, $c>1.6$, as is seen from the degree-four
+upper Taylor bound for $e^{-t}$ integrated at $t=x^2/2$ on $[0,1.6]$.
+Shifting the tail integral gives
+$\overline\Phi(Kc)/\overline\Phi(c)\le e^{-(K^2-1)c^2/2}<1/3$
+because $\sqrt3(1.6)^2/4>1.1>\log3$. This proves the lower tail.
+
+For $\alpha\ge999/1000$, $c<0.0013$, $b>0.43$, and $a>0.9$ by
+integration of the same Taylor bounds. Choose a pair of lines with gap
+at most $\pi/3$. Its absolute correlation is at least $1/2$. Given
+one coordinate $Z_i=x$ with $|x|<c$, the other coordinates are
+$R_{ij}x+v_j V$ with a common standard normal $V$ and
+$|v_j|=\sqrt{1-R_{ij}^2}\ge1/2$. For each member of the chosen pair
+the residual coefficient of its partner has magnitude at most
+$\sqrt3/2<0.867$. Impose $0.006<|V|<0.49$ when $i$ belongs to that
+pair; use $0.006<|V|<0.428$ for the third coordinate.
+Every other magnitude exceeds $c$ because
+$0.5(0.006)-0.0013>0.0013$. All are below $a$, and at least one is below
+$b$ because $0.867(0.49)+0.0013<0.43$ and $0.428+0.0013<0.43$.
+These are disjoint acceptance events, each with its own unique smallest
+magnitude. Write $G_0(x)=2\Phi(x)-1$. After division by $1-\alpha$, their
+total probability is $2G_0(0.49)+G_0(0.428)-3G_0(0.006)>1$.
+For example use the common factor $\sqrt{2/\pi}>0.79$ times
+$2(0.49-0.49^3/6)+(0.428-0.428^3/6)-3(0.006)$.
+The remaining interval $[1/10,999/1000]$ is certified below.
+
+\input{thin-wedge.tex}
+
+\subsection{Minimum gap from 1 to 30 degrees}
+Partition this interval into the five degree bands in Table~\ref{tab:gaps}.
+At the lower level $t$ specified for each band, the verifier supplies a
+rational $q\le c_t$ and checks $q^2\sin(2\delta_{\min})/2>1.1$,
+using $x-x^3/6$ at $x=2\delta_{\min}(333/106)/\pi$ to lower-bound
+the sine. Since $\sin(2\delta)$ increases over these bands,
+$\alpha\le t$ gives $(K^2-1)c^2/2>\log3$. The signed-pair argument
+covers all such smaller levels.
+
+For $127/128\le\alpha<1$ put $h=1-\alpha$, $c=c_\alpha$,
+$b=c_{2\alpha/3}$ and $a=c_{\alpha/3}$. Then
+$c\le1.27h<0.01$, $b>0.43$ and $a>0.9$.
+Each central slab, obtained by restricting one coordinate to absolute
+value less than $c$, has probability $h$. Given this coordinate $x$,
+the others are of the form
+$x\cos(\phi_j-\phi_i)+V\sin(\phi_j-\phi_i)$ with the same independent
+$V\sim N(0,1)$. For each member of the closest pair,
+$|V|<0.83$ makes both other magnitudes smaller than $a$ and its closest
+neighbor smaller than $b$, because $\sin\delta\le1/2$. For the
+third member $|V|<0.42$ makes both others smaller than $b$. These are
+acceptance events within the respective slabs. Their conditional
+probabilities exceed $0.59,0.59,0.325$, respectively.
+
+The two other gaps each lie in $[\pi/2-\delta,\pi/2]$, as their
+sum is $\pi-\delta$ and each is at most $\pi/2$. For a gap $g$ the
+joint central-slab probability is at most $2c^2/(\pi\sin g)$ by
+the maximal bivariate density. Hence Bonferroni's inequality gives
+acceptance probability greater than
+\[
+ h\left[1.505-
+ \frac{2(1.27)^2}{128\pi}
+   (\csc\delta+2\sec\delta)\right]
+ \ge h\left[1.505-
+ \frac{2(1.27)^2}{128\pi}(58+2.32)\right]>h.
+\]
+The numeric bounds follow from the normal central-mass Taylor
+enclosures used in the companion verifier, along with
+$\sin x\ge x-x^3/6$ at $x=\pi/180$.
+
+\subsection{Angular certificate for the remaining levels}
+\label{sec:angularcert}
+The three projective gaps, divided by $\pi$, sum to one. Split the
+angular circle into six sectors, two halves of each gap between projection
+\emph{zero} directions. Take the zero direction at the start of a half-gap
+as the origin. Denote the full adjacent gap by $u$ and the other adjacent
+gap by $v$. On this sector write the angle as $\pi u y/2$, $0\le y\le1$.
+The three absolute projections per unit radius are
+\[
+ \sin(\pi u y/2),\quad \sin(\pi u(1-y/2)),\quad
+ \sin(\pi(v+u y/2)).
+\]
+Write $d_1\ge d_2\ge d_3$ for these three numbers. The Rayleigh radial
+tail gives the conditional rejection probability
+\[\exp\!\left[-\tfrac12\min_k(c_{k\alpha/3}/d_k)^2\right].\] The six angular weights are $u/2$ over all
+ordered choices of neighboring gaps. These sum to one even when gaps
+are equal.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{crrrcc}
+minimum gap (degrees)& gap grid $D$ & angular cells & geometry boxes
+ & lower level & upper level\\\hline
+$[1,2]$&2880&1536&216&$2^{-52}$&$127/128$\\
+$[2,4]$&1440&1024&216&$2^{-27}$&$127/128$\\
+$[4,8]$&720&768&216&$2^{-15}$&$127/128$\\
+$[8,16]$&360&512&216&$2^{-9}$&$127/128$\\
+$[16,30]$&180&512&182&$2^{-5}$&$127/128$\\
+$[30,60]$&120&256&231&$1/10$&$999/1000$\\
+\end{tabular}
+\caption{Continuum parameter covers in \texttt{projective\_gaps.py}.}
+\label{tab:gaps}
+\end{table}
+
+Sort the true gaps $x\le y'\le z$, each at most $1/2$. Enclose the first
+two by intervals $[i,i+1]/D$ and $[j,j+1]/D$; the third is enclosed by
+$[\max(j,D-i-j-2,D x_{\min}),\min(D-i-j,D/2)]/D$.
+Empty boxes are discarded. The first two indices can be chosen with
+$i\le j$, $j\ge D/2-i-1$, and $j\le (D-i)/2$ because $z\le1/2$
+and $y'\le z$. At a right endpoint one may use the adjacent closed
+cell. The integration variable is partitioned at $y_j=(j/B)^2$,
+$0\le j\le B$, with $B$ as in the table. Each sine is enclosed from
+above on the entire joint cell by reflecting its argument interval about
+$\pi/2$ and using the monotone part of sine. On a $2^{-15}$ angular
+grid the degree-13 Taylor upper bound, evaluated with $333/106<\pi$,
+is enlarged by a Lipschitz correction using $\pi<355/113$.
+Sort these upper projections and replace each $c_{k\alpha/3}$ by a
+certified lower quantile. This gives an upper bound on rejection on
+the whole angular cell. Upper weights give an upper rejection sum.
+Lower weights applied to complements independently give a lower
+acceptance sum when used by the verifier.
+
+For very small levels the certificate bounds $2^p$ times the rejection
+probability before rounding, with the nonnegative integer $p$ chosen
+from the level. To certify a lower quantile $q$ it lower-bounds its
+two-sided tail. For $z=q>0$, put
+$I_n(z)=\int_0^\infty v^n e^{-zv-v^2/2}\,dv$.
+Integration by parts gives $I_0=1/(z+I_1/I_0)$ and
+$I_n/I_{n-1}=n/(z+I_{n+1}/I_n)$. Thus truncating the continued
+fraction for $I_0$ after the numerator 31, with zero next term,
+gives a lower bound. Multiply by a lower bound on
+$\sqrt{2/\pi}e^{-q^2/2}$ to lower-bound the tail. For the exponential
+the verifier repeatedly squares $1-q^2/(2\cdot2^{40})$, rounding down
+at each step. At larger levels the integrated even Taylor upper bound
+from Appendix~\ref{sec:certificate} suffices. Floating-point inverse
+normals only propose starting points.
+
+Set $L=32768$. For a lower exponent bound $j/L$, the scaled tail is at
+most $\exp[-(j-\lceil pL\cdot0.693147181\rceil)/L]$ because
+$\log2<0.693147181$. A table for $e^{4-i/L}$ starts above $e^4$
+and uses $1-1/L+1/(2L^2)$ with upward rounding at every step.
+The computed indices are nonnegative; clipping to the final table
+entry preserves an upper bound. Angular integration and integer
+weighting use exact arithmetic with overflow guards. Finally, a
+level interval $[l,h]$ is accepted only if the largest upper sum at
+$h$ over every geometry box is strictly below $l$. The run used 1,277 geometry boxes and 5,143 certified level intervals
+summed over the six bands. The transcript lists all six covers and
+their minimum certified margins. This concludes
+the proof of Theorem~\ref{thm:obtuse}; at zero minimum gap the other two
+gaps must both be right angles, giving two independent groups of copies.
+
+
+\begin{corollary}
+In the full three-dimensional space of correlation parameters, the
+closed set of rank-two matrices described in Theorem~\ref{thm:obtuse}
+has a relative open neighborhood on which the weak Simes inequality
+holds simultaneously at every level.
+\end{corollary}
+\begin{proof}
+Each matrix with three distinct lines has a strict upper-endpoint
+neighborhood by the slab argument of Theorem~\ref{thm:upperthree}.
+Zhang's small-level theorem handles the lower endpoint. Strictness
+on the remaining compact band and joint continuity give a common
+neighborhood for that band. At a repeated line the other line is
+perpendicular, so Section~6 applies. Take the union of these neighborhoods.
+\end{proof}

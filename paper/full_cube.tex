@@ -1,0 +1,119 @@
+\section{An all-level positive-definite trivariate covariance box}
+\label{sec:middle-box}
+
+\begin{theorem}
+Suppose $m=3$ and
+\[
+ |R_{12}|\le 1/100,\qquad
+ |R_{13}-7/9|\le 1/100,\qquad |R_{23}-4/9|\le 1/100.
+\]
+Then $F_R(\alpha)<\alpha$ at every $0<\alpha<1$.
+Every matrix in this box is positive definite, and none can have
+nonpositive precision off-diagonals under a coordinate sign change.
+\end{theorem}
+
+\begin{proof}
+Put $\eta=1/100$. For independent standard normals $X,Y,W$ use
+\[
+ Z_1=X,\qquad Z_2=aX+\sqrt{1-a^2}\,Y,\qquad Z_3=bX+cY+sW
+\]
+where $a=R_{12}$, $b=R_{13}$,
+$c=(R_{23}-ab)/\sqrt{1-a^2}$ and $s=\sqrt{1-b^2-c^2}$. Uniformly
+on the stated box $|b-7/9|\le\eta$ and $|c-4/9|\le2\eta$.
+The latter follows from $\sqrt{1-\eta^2}\ge1-\eta^2$ and
+$|a b|\le\eta(7/9+\eta)$. In particular $s>0$, as needed for
+positive definiteness. The signs of the partial correlations for pairs
+$(1,2),(1,3),(2,3)$ are $-,+,+$, directly from the three numerators
+$R_{ij}-R_{ik}R_{jk}$. Their product is invariant under all sign changes.
+
+For $1/8\le\alpha\le15/16$ the verifier \texttt{middle\_extended.cpp}
+computes an upper sum. Split each of the independent uniforms
+$2\overline\Phi(|X|)$ and $2\overline\Phi(|Y|)$ into $N=640$ equal
+intervals, yielding equal-probability squares. The two relative signs
+of $X,Y$ have equal probability in every square. Tail squares touching
+either zero endpoint use the upper rejection bound one. In each other
+square denote the resulting magnitude bounds by $[x_l,x_u]$ and
+$[y_l,y_u]$. Bounds for the observed magnitudes are $x_u$ and
+$z_u=y_u+\eta x_u$ for the first two tests.
+Write $d_k=c_{k\alpha/3}$ for $k=1,2,3$ and
+$n_k=\mathbf1\{x_u\ge d_k\}+\mathbf1\{z_u\ge d_k\}$.
+If any $n_k\ge k$, use the upper bound one. Otherwise, a rejection
+requires $|Z_3|\ge d_j$ for $j=\max\{k:n_k\ge k-1\}$.
+
+Let $b_l,b_u,c_l,c_u$ be the coefficient bounds above.
+An upper bound $M$ for $|b X+cY|$ is $b_u x_u+c_u y_u$ for like signs.
+For opposite signs, take
+$\max(b_u x_u-c_l y_l,c_u y_u-b_l x_l)$.
+The folded Gaussian tail at fixed variance increases in the absolute mean,
+as is seen by differentiating the Gaussian tail formula. Thus the
+required conditional probability is bounded by the sum of normal tails
+at $(d_j-M)/s$ and $(d_j+M)/s$, maximized termwise over
+$s_l\le s\le s_u$. Here $s_l$ is the lower bound obtained from
+$b_u,c_u$ and $s_u$ from $b_l,c_l$. Probability bounds are capped at one.
+
+The program rounds normal arguments on a grid of spacing $1/2048$
+and normal probabilities in multiples of $10^{-9}$. MPFR computes
+outward-rounded normal-tail tables using $\operatorname{erfc}$ at 112-bit
+precision. Binary search on these tables encloses the normal quantiles.
+In testing possible crossings, the implementation always rounds the three
+$d_k$ down and the two maximum magnitudes up. Averages of all the square
+and sign bounds, as well as the final comparisons, use integer arithmetic.
+For a testing-level interval $[u,v]$, monotonicity gives
+$\sup_{\alpha\in[u,v]}(F_R(\alpha)-\alpha)\le F_R(v)-u$.
+Bisection starting from $[1/8,15/16]$ produces 57 covering intervals whose
+upper sums $U(v)$ satisfy
+\[
+ \min(u-U(v))\ \ge\ \frac{1770537856934}{819200000000000}
+ >\frac1{500}.
+\]
+Proposition~\ref{prop:lowstar} below covers $0<\alpha\le1/100$.
+The signed-deficit computation below covers $1/128\le\alpha\le1/8$.
+It remains to control the upper endpoint.
+
+For $15/16\le\alpha<1$, put $B=c_{15/16}<0.08$, $h=1-\alpha$ and
+$b_0=c_\alpha$. Each slab $|Z_i|<b_0$ has probability $h$.
+Condition on $Z_i=x$ within this slab. Write the other two coordinates as
+$Z_j=r x+u U$, $Z_k=g x+v U+w V$ for independent standard $U,V$,
+where $r=R_{ij}$, $g=R_{ik}$,
+$u=\sqrt{1-r^2}$, $v=(R_{jk}-rg)/u$, and $w=\sqrt{1-g^2-v^2}$.
+The event that both absolute magnitudes are below $c_{1/3}$ and at least
+one is below $c_{2/3}$ suffices for acceptance at all levels in question,
+because the central slab already prevents the third rank from crossing.
+
+The following enclosures apply throughout the covariance box, in units
+of $1/1000$. The remaining indices $j,k$ are in increasing order.
+\[
+\begin{array}{c|ccc|cc}
+i& |r|\text{ at most}& |g|\text{ at most}&u\text{ at most}&|v|&w\\\hline
+1&10&788&1000 &[426,463]&[405,480]\\
+2&10&455&1000 &[763,793]&[404,480]\\
+3&788&455&641 &[504,598]&[658,748].
+\end{array}
+\]
+These bounds follow by squaring the displayed expressions for the
+conditional coefficients and enclosing $R_{jk}-rg$ using the endpoints
+of the three correlation intervals. The accompanying rational script
+\texttt{verify\_ranges.py} gives each check.
+
+Partition the absolute-normal uniforms of $U,V$ into $640$ equiprobable
+intervals as before and discard the unbounded strips. Use both relative
+signs and enclose $|v U+w V|$ by the same like-sign and opposite-sign
+formulas as for $M$ above, with $|v|,w$ in their specified ranges.
+The counts for which the upper magnitudes are below the stated thresholds,
+including $|r|B$ and $|g|B$ for the shifts, are respectively
+$377230,342325,364231$ out of $819200$ equal-probability cells.
+The program \texttt{upper\_end.cpp} verifies these counts. Thus the
+sum of the three acceptance probabilities intersected with their respective
+slabs is at least $h(1083786/819200)>1.3h$.
+
+For two distinct slabs their joint probability is at most
+$2b_0^2/(\pi\sqrt{1-R_{ij}^2})$ by the maximum bivariate Gaussian density.
+Since $h\ge2b_0\phi(B)$ and $\phi(B)>0.39$, the sum of their three
+intersection probabilities divided by $h$ is at most
+\[
+ \frac{0.08}{3.14\cdot0.39}
+ \left(\frac{1}{0.999}+\frac{1}{0.615}+\frac{1}{0.89}\right)<1/4.
+\]
+Bonferroni's lower bound for the union of the acceptance-slab events
+therefore gives $1-F_R(\alpha)>(1.3-0.25)h>h$.
+\end{proof}

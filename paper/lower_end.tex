@@ -1,0 +1,114 @@
+\subsection{An explicit lower interval with a nearly independent pair}
+\label{sec:lowstar}
+
+Write $c_v=\Phi^{-1}(1-v/2)$, $\overline\Phi=1-\Phi$, and let $F_R$
+denote the rejection probability for three centered Gaussian tests with
+correlation matrix $R$ and uniform two-sided marginal $p$-values.
+\begin{proposition}\label{prop:lowstar}
+Suppose $|R_{12}|\le 1/100$ and
+$7/9-1/100\le |R_{13}|\le 7/9+1/100$.
+Then $F_R(\alpha)<\alpha$ for every $0<\alpha\le 1/100$.
+The conclusion holds for every choice of $R_{23}$ for which $R$ is
+positive semidefinite.
+\end{proposition}
+
+\begin{proof}
+Put $t=\alpha/3$, $z=c_\alpha$, and $B=c_{2t}$.
+For a pair with absolute correlation $r$ let
+$J_r(x,y)=\Pr(P_i\le x,P_j\le y)$ and
+$D_r=2J_r(t,2t)-J_r(2t,2t)$. We give the three-test specialization
+of the pair-deficit argument of Zhang.
+Write $S_i=\mathbf1\{P_i\le t\}$ and let $A_{ij}$ indicate a crossing
+by the two selected $p$-values at the original thresholds $t,2t$.
+Direct counting gives
+\[
+ \mathbf1\{\text{rejection}\}
+ \le \sum_{i<j}A_{ij}-\sum_i S_i+
+          \mathbf1\{\max_i P_i\le\alpha\}.
+\]
+Indeed, if $P_k>\alpha$, the right side equals the crossing indicator
+for the other two. If all three are at most $\alpha$,
+$A_{ij}\ge (S_i+S_j)/2$ suffices.
+The two events counted by $A_{ij}$ are a singleton crossing and a
+joint crossing in $(t,2t]^2$. Adding their probabilities gives
+$\mathbb E A_{ij}=2t-D_{|R_{ij}|}$. Hence
+\[
+ F_R(\alpha)\le \alpha-\sum_{i<j}D_{|R_{ij}|}
+                 +\Pr(P_1\le\alpha,P_2\le\alpha).
+\]
+
+For $0<r<1$, put $\sigma=\sqrt{1-r^2}$,
+$Q(y)=\Pr(|ry+\sigma N|\ge B)$ for a standard normal $N$,
+and $f(u)=Q(c_u)$. Conditional Gaussian probabilities, followed by
+integration in the first uniform $p$-value, give
+\[
+ D_r=\int_0^t\{f(u)-f(u+t)\}\,du,\qquad
+ Q'(y)=\frac{r}{\sigma}\phi\!\left(\frac{B-ry}{\sigma}\right)
+           (1-e^{-2rBy/\sigma^2}).
+\]
+This shows $D_r\ge 0$. At $r=0,1$ one obtains $D_r=0$ by evaluating
+$J_r$ directly.
+
+We lower-bound $D_r$ with $r=|R_{13}|$.
+For $x>0$ the Mills inequalities
+\[
+ \frac{x}{1+x^2}\phi(x)\le\overline\Phi(x)\le\frac{\phi(x)}x
+\]
+follow by integration by parts. They imply $z\ge 2.56$:
+$2\overline\Phi(2.56)>0.797(2.56)/(27(1+2.56^2))>0.01$.
+The normal hazard $H=\phi/\overline\Phi$ satisfies
+$x\le H(x)\le x+1/x$. Integrating its lower bound above $z$ yields
+$c_v\le z+\log(\alpha/v)/z$ for $v\le\alpha$.
+Thus $B\le z+0.406/z$. If $t/8\le u\le t$ and
+$c_{u+t}\le y\le c_u$, then $z\le y\le z+3.18/z$.
+Using $0.767<r<0.788$ and $0.615<\sigma<0.642$ gives
+\[
+  B-ry\le 0.233z+0.406/z<0.296z,\qquad
+  ry-B\le -0.212z+0.788(3.18)/z<0.296z .
+\]
+Since $2rBy/\sigma^2>10$ and
+$(0.296/0.615)^2/2<0.117$, the derivative formula gives
+\[
+ Q'(y)>0.46 e^{-0.117z^2}.
+\]
+Moreover $H(y)\le z+4.18/z<1.64z$ throughout the same interval.
+Integration of $H$ between its two endpoints gives
+$c_u-c_{u+t}\ge \log((u+t)/u)/(1.64z)$.
+The elementary integral
+\[
+ \int_{1/8}^1 \log((1+x)/x)\,dx
+   =\tfrac{13}{8}\log 2-\tfrac98\log(9/8)>0.98
+\]
+therefore gives
+\[
+ D_{|R_{13}|}>\frac{0.46(0.98)}{3(1.64)}
+       \frac{\alpha}{z}e^{-0.117z^2}
+       >0.091\frac{\alpha}{z}e^{-0.117z^2}.
+\]
+
+For $|R_{12}|\le0.01$, the bivariate normal density is at most
+$(2\pi\sqrt{1-0.01^2})^{-1}
+\exp[-(x^2+y^2)/(2\cdot1.01)]$ everywhere.
+Integrating over the four tail quadrants, using
+$\int_z^\infty e^{-x^2/(2h)}\,dx\le (h/z)e^{-z^2/(2h)}$,
+and dividing by the Mills lower bound for $\alpha$, we obtain
+\[
+ \frac{\Pr(P_1\le\alpha,P_2\le\alpha)}{\alpha}
+ \le\sqrt{\frac2\pi}\,
+    \frac{1.01^2(1+1/z^2)}{z\sqrt{1-0.01^2}}
+       e^{-(1/1.01-1/2)z^2}
+ <\frac{0.942}{z}e^{-0.49z^2}.
+\]
+The pair deficit exceeds this error since $(0.49-0.117)2.56^2>2.4$
+and $0.091e^{2.4}>0.942$. The indicator bound proves the claim.
+
+For clarity, all terminating decimals in these estimates are rationals.
+The bounds $0.797<\sqrt{2/\pi}<0.798$ follow from
+$3.141<\pi<22/7$. Writing $T_n(x)=\sum_{k=0}^n x^k/k!$, the
+geometric bound on the exponential-series tail gives
+$e^{3.28}\le T_{12}(3.28)+(3.28)^{13}/[13!(1-3.28/14)]<27$.
+The inequalities $T_{13}(3.18)>24$, $T_4(0.406)>1.5$,
+$T_3(10)>100$ and $T_5(2.4)>10.62$ verify the remaining exponential
+estimates. Finally $\log 2>2(1/3+1/81)>0.69$ by the series for
+$2\operatorname{arctanh}(1/3)$, and $\log(9/8)<1/8$.
+\end{proof}

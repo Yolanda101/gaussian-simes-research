@@ -1,0 +1,123 @@
+\begin{theorem}\label{thm:equi-all}
+For three tests with common Gaussian correlation $-1/2\le r\le1$,
+$F(r,\alpha)\le\alpha$ at every $0<\alpha<1$. The inequality is
+strict for $r\notin\{0,1\}$.
+\end{theorem}
+\begin{proof}
+At $r=0$ and $r=1$ independence and complete duplication, respectively,
+give equality. At $0<r<1$ the strict folded positive-dependence argument
+of Section~\ref{sec:attractive} applies. By Theorem~\ref{thm:negative-all}
+and Corollary~\ref{cor:equi-upper}, it remains
+to treat $0<q=-r\le2/5$, $\alpha<1/1024$. The code
+\texttt{low\_band.cpp} extends the derivative certificate down to
+$2^{-18}$: it verifies $G>0$ for $-13/32\le r\le-1/16$ and $G_r<0$
+for $-1/16\le r\le0$, on $2^{-18}\le\alpha\le1/1024$.
+This uses the same kernel and derivative as the middle certificate,
+with bisection in the testing level chosen according to the relative
+width of the level interval. There are 53,775 terminal rectangles.
+
+For the far tail put $x=c_\alpha$. The normal Mills lower bound gives
+$2\overline\Phi(4.6)>2^{-18}$, so assume $x\ge4.6$. Use the variables
+$t=\alpha/3$, $a=c_t$, $b=c_{2t}$, $d=c_{t/2}$ and the pair deficit
+$D$ from the proof of Theorem~\ref{thm:negative-all}. We first show
+\begin{equation}\label{eq:equi-d}
+ 3D\ \ge\ .024\,q\min(1,qx^2)\,x^{-2}
+                 \exp\{-x^2/(1+q)\}.
+\end{equation}
+Indeed $D\ge(t/2)(d-a)\inf_{a\le z\le d}k'(z)$ with
+$d-a\ge1/(3a)$, $a\le x+1.1/x$. Since $b\le x+.41/x$,
+$y\ge a$ and $qd<x$, for $a\le y\le d$ we have
+\[
+ \frac{(b-qy)^2}{2(1-q^2)}
+ \le \frac{1-q}{2(1+q)}x^2
+     +\frac{.41}{1+q}+\frac{.41^2}{2(1-q^2)x^2}
+ <\frac{1-q}{2(1+q)}x^2+.42 .
+\]
+Concavity of $1-e^{-2u}$ on $[0,1]$ gives
+$1-e^{-2bqy/(1-q^2)}\ge(1-e^{-2})\min(1,qx^2)$.
+Inserting these bounds into the folded-tail derivative and using
+$\alpha\ge 2x\phi(x)/(1+x^2)$ proves \eqref{eq:equi-d}.
+The scalar prefactor after extracting the displayed powers of $x$
+is at least
+$\phi(0)e^{-.42}(1-e^{-2})\,2\phi(0)/
+ [6(1+1.1/4.6^2)(1+1/4.6^2)]>.024$.
+
+Let $T=S-N-N_{MM}+N_{HH}$ use the counting variables of
+Theorem~\ref{thm:negative-all}. It vanishes outside
+$B=\{\min_i |Z_i|\ge x\}$, and $-2\le T\le1$ as is seen by
+counting the three coordinates in the high and middle classes.
+In particular
+$F(-q,\alpha)-\alpha=-3D+\mathbb E_qT$, where $\mathbb E_q$
+uses common correlation $-q$.
+
+If $qx^2\ge1$, the occurrence of $B$ implies that one of eight signed
+sums exceeds $3x$. Each has variance at most $3+2q$, so
+\[
+ \mathbb E_q T\le\Pr(B)
+       \le\frac{2.1}{x}\exp\{-9x^2/[2(3+2q)]\}.
+\]
+For $0\le q\le2/5$ one has
+$9/[2(3+2q)]-1/(1+q)>.46$, by direct multiplication.
+The ratio of the last bound to \eqref{eq:equi-d} is therefore at
+most $87.5x^3 e^{-.46x^2}<1$ for $x\ge4.6$.
+
+For $qx^2\le1$ use the cancellation of the signed residual.
+Under independence the Simes test is exact and $D=0$, so
+$\mathbb E_0T=0$. Its derivative at zero vanishes: the score at
+independence is a linear combination of the three products $z_i z_j$,
+and $T$ is unchanged by every coordinate sign change. Write $f_u$
+for the Gaussian density at common correlation $-u$. Taylor's theorem
+and $|T|\le2$ on $B$ give
+\begin{equation}\label{eq:equi-taylor}
+ |\mathbb E_qT|\le q^2\sup_{0\le u\le q}\int_B |\partial_u^2 f_u| .
+\end{equation}
+Differentiation under the integral follows from the Gaussian density
+bounds on this nonsingular parameter interval. We provide the constants
+because the comparison is uniform even as $q$ tends to zero.
+
+Write $L=\sum z_i^2$, $v=1+u\le1.048$, and
+$\ell=\log f_u$. The covariance eigenvalues are $1-2u\ge .904$ and
+$v$ (twice). Its derivative has operator norm 2.
+The trace of the product of its inverse and its derivative has absolute
+value $6u/((1-2u)(1+u))<.32$. Differentiating the log determinant and
+the inverse in the Gaussian density thus gives, on $L\ge3x^2$,
+\[
+ |\ell'|\le\tfrac12(2L/.904^2+.32)<1.23L,\qquad
+ |\ell''|\le\tfrac12(4/.904^2+2)+4L/.904^3 .
+\]
+Consequently $|f_u''|\le1.7L^2 f_u$ on $B$, and
+$f_u\le(2\pi)^{-3/2}(.904)^{-1/2}e^{-L/(2v)}$.
+Use $L^2\le3\sum z_i^4$ in the integral. Integration by parts bounds
+the one-sided zeroth and fourth tail moments of $e^{-y^2/(2v)}$ by
+$(v/x)e^{-x^2/(2v)}$ and
+$v(x^3+3vx+3v^2/x)e^{-x^2/(2v)}$, respectively. Since $ux^2\le1$,
+$e^{-3x^2/(2v)}\le e^{3/2}e^{-3x^2/2}$. Substitution in
+\eqref{eq:equi-taylor} therefore yields
+\[
+ |\mathbb E_qT|\le52q^2 x e^{-3x^2/2}.
+\]
+Indeed it suffices to bound
+$1.7(.904)^{-1/2}\,9(2\phi(0))^3
+v^3(1+3v/x^2+3v^2/x^4)e^{3/2}<52$ with $v\le1.048$, $x\ge4.6$.
+The ratio to \eqref{eq:equi-d} is at most
+$(52/.024)x e^{-x^2/2}<1$ for $x\ge4.6$.
+Both ratio bounds decrease on this range, and the companion verifier
+also checks their values at $4.6$ and the three fixed numerical
+constants. Thus $\mathbb E_qT<3D$ in both cases, proving strictness.
+\end{proof}
+
+
+\begin{corollary}
+A relative open neighborhood of the entire trivariate equicorrelation
+curve in correlation-matrix space satisfies the Simes inequality at
+every testing level.
+\end{corollary}
+\begin{proof}
+At a negative equicorrelation all three pairs have absolute correlation
+below one and the matrix differs from independence. The proof of
+Theorem~\ref{thm:upperthree} gives strictness on a common upper interval
+in a neighborhood of that matrix. Combine this with Zhang's small-level
+theorem and compactness of the remaining levels, using strictness of
+Theorem~\ref{thm:equi-all} at the center. Nonnegative equicorrelations
+belong to the class covered by Theorem~\ref{thm:attractive-stability}.
+\end{proof}

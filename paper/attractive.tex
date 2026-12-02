@@ -1,0 +1,162 @@
+\section{Stability of Gaussian positive dependence}
+\label{sec:attractive}
+
+Write $\mathcal A_m$ for the closure of the positive-definite correlation
+matrices whose precision matrices have nonpositive off-diagonal entries
+after a diagonal sign change. Distances and neighborhoods below are relative
+to the compact space of Gaussian correlation matrices, with Frobenius distance.
+The classical result of Karlin and Rinott \cite{KarlinRinott} identifies
+the positive-definite members before closure with the Gaussians whose
+absolute coordinates have a multivariate totally positive density of
+order two ($\mathrm{MTP}_2$).
+
+\begin{theorem}\label{thm:attractive-stability}
+For every fixed $m\ge2$ there is an $\epsilon_m>0$ such that
+\[
+ \operatorname{dist}(R,\mathcal A_m)<\epsilon_m
+ \quad\Longrightarrow\quad
+ F_R(\alpha)\le\alpha\qquad(0<\alpha<1).
+\]
+\end{theorem}
+
+\begin{proof}
+We record three details concerning boundary matrices, strictness, and a
+neighborhood of the upper endpoint.
+
+\emph{Boundary matrices.}
+For a positive-definite precision matrix $K$ with nonpositive off-diagonal
+entries, $K^{-1}$ is entrywise nonnegative. This follows by writing
+$K=\lambda I-B$, choosing $\lambda>\lambda_{\max}(K)$, and using the
+Neumann series for $B/\lambda\ge0$. Schur complementation of a principal
+block of $K$ preserves the signs of the off-diagonal entries. Thus each
+marginal covariance of $K^{-1}$ again has a precision matrix of this type.
+
+Let $R_n$ from the defining class converge to a singular matrix $R$. Pass
+to a subsequence with constant signs and apply that sign change throughout.
+For $K_n=R_n^{-1}$, set $w=R_n\mathbf1$ and $W=\operatorname{diag}(w)$.
+All $w_i$ lie in $[1,m]$ by the preceding nonnegativity and unit variances.
+The row sums of $WK_nW$ equal $w_i$, because $K_nw=\mathbf 1$. Hence
+\[
+ WK_nW=\operatorname{diag}(w)
+   +\sum_{i<j}d_{ij}(e_i-e_j)(e_i-e_j)^T,\qquad
+ d_{ij}=-w_i w_j(K_n)_{ij}\ge0.
+\]
+The norm of $K_n$ diverges, so the norm of $WK_nW$ does also, since
+$\|W^{-1}\|\le1$. Some $d_{ij}$ tends to infinity along a subsequence
+for a fixed pair. The displayed positive-semidefinite domination yields
+\[
+ (e_i-e_j)^T(WK_nW)^{-1}(e_i-e_j)\le 1/d_{ij}
+\]
+by conjugating the inequality by $(WK_nW)^{-1/2}$. The left side
+equals $(1/w_i-1/w_j)^2+2(1-(R_n)_{ij})/(w_iw_j)$. Therefore
+$R_{ij}=1$. Group the exact copies under $R$, selecting one representative
+in each group. Applying the same argument to their marginal matrices
+rules out singularity of the representative covariance $C$, since the
+representatives have no perfect pair. Passing to the limit shows that
+$C^{-1}$ has nonpositive off-diagonal entries. All subsequent arguments
+can thus use positive-definite representatives with positive integer
+weights $w_i$ summing to $m$.
+
+\emph{Strictness for interior testing levels.}
+A Gaussian with positive-definite attractive precision has folded
+$\mathrm{MTP}_2$ coordinates. In particular, given one absolute coordinate,
+the others are stochastically nondecreasing as that coordinate increases.
+The same property in $p$-value coordinates follows by reversing all
+coordinates. Apply the step-up share identity with a representative $i$
+forced to zero and its entire group repeated $w_i$ times. Put
+$t=\alpha/m$, let $N_i^0$ be the resulting number of rejections, and
+write $Q_{ik}(v)=\Pr(N_i^0\ge k\mid P_i\le v)$. Its expected share is
+\[
+ w_i t\left[1+\sum_{k=2}^m\{Q_{ik}(kt)-Q_{ik}((k-1)t)\}\right].
+\]
+Indeed the share itself is $w_i\mathbf1\{P_i\le tN_i^0\}/N_i^0$,
+and summation by parts gives the formula. All summands in braces are
+nonpositive by the preceding stochastic order, since $N_i^0$ decreases
+as each other $p$-value increases. Summing the shares proves the
+weighted Simes bound, including when the representatives are independent.
+
+If an off-diagonal entry of $C$ is nonzero, choose a representative $i$
+with such an entry. The summand at $k=m$ for this representative is strict.
+Indeed, write $c_v=\Phi^{-1}(1-v/2)$ and let
+\[
+ f(x)=\Pr\bigl( |Z_j|\ge c_\alpha\text{ for all }j\ne i\mid Z_i=x\bigr),
+ \qquad x\ge0 .
+\]
+By sign symmetry this equals conditioning on $|Z_i|=x$, so $f$ is
+nondecreasing. Conditionally on $Z_i=x$, the remaining coordinates have
+the form $C_{ji}x+V_j$, where $V$ is centered and has a positive-definite
+covariance. Let $L$ be the probability that all $|V_j|\ge c_\alpha$
+over the indices with $C_{ji}=0$ (an empty intersection has probability one).
+Then $f(x)\to L$ as $x\to\infty$ by dominated convergence, and $f(x)<L$
+at every finite $x$ by the positive density of $V$ and the existence
+of a correlated neighbor. Consequently a standard normal absolute
+coordinate truncated above $c_{(m-1)t}$ has strictly greater mean of $f$
+than one truncated above $c_{mt}$: the extra interval in the latter
+conditioning has values at most $f(c_{(m-1)t})$, and the former tail has
+positive probability of larger values. Here truncation means conditioning
+on the coordinate exceeding the indicated threshold. Since $N_i^0=m$
+requires every other representative to satisfy $P_j\le\alpha$,
+this proves the strictness of the summand and gives
+$F_R(\alpha)<\alpha$ for every $0<\alpha<1$.
+
+\emph{Upper endpoint.}
+Fix such an $R\in\mathcal A_m$ with at least one correlated pair of distinct
+representatives. Let $R_n\to R$ be arbitrary correlation matrices and
+$\alpha_n\to1$ from below, and write $h_n=1-\alpha_n$. Take one slab
+$P_i>\alpha_n$ for each limiting representative. Two distinct slabs have
+intersection probability $O(h_n^2)$ because their two-coordinate Gaussian
+density is bounded uniformly near the origin. Conditional on $Z_i=x_n$
+with $|x_n|<c_{\alpha_n}$, the other members of its group tend to zero
+in probability in Gaussian coordinates, uniformly by the sequential
+criterion. The remaining coordinates converge to the corresponding
+conditional Gaussian given $Z_i=0$ at $R$. Each has positive marginal
+variance, so no positive limiting threshold $c_{k/m}$, $k<m$, is an atom
+of any absolute coordinate. On this slab, rank $m$ cannot reject and the
+siblings of $i$ cannot affect any smaller crossing in the limit. Hence
+the probability of acceptance on slab $i$, divided by $h_n$, converges to
+$q_i$, the probability that the other $m-w_i$ entries, including their
+multiplicities, avoid all cutoffs $k/m$ for $1\le k\le m-w_i$ under
+the limiting conditional Gaussian. Bonferroni's lower bound applied to
+acceptance intersected with these representative slabs gives
+\[
+ \liminf_n \frac{1-F_{R_n}(\alpha_n)}{h_n}\ge \sum_i q_i .
+\]
+
+Write the other residuals as $s_jG_j$, where
+$s_j=\sqrt{1-C_{ij}^2}>0$ and $G_j$ are standard normal.
+The precision of the conditional residual vector is the principal precision
+block $(C^{-1})_{-i,-i}$. Standardizing its marginals preserves its
+off-diagonal signs, so the weighted Simes bound just proved applies to
+the $G_j$ at overall level $(m-w_i)/m$ with cutoffs $k/m$.
+Since $s_j\le1$, coordinatewise shrinking the magnitudes can only
+enlarge acceptance, which gives $q_i\ge w_i/m$. If $C_{ij}\ne0$
+for any $j\ne i$, the inequality is strict. For example take
+$c_{w_j/m}<|G_j|<c_{w_j/m}/s_j$ and every remaining $|G_\ell|$
+sufficiently small that $P_\ell>(m-w_i)/m$. This open set has positive
+probability. Before shrinking, group $j$ alone crosses at rank $w_j$.
+After shrinking, group $j$ exceeds its $p$-value cutoff at rank $w_j$,
+and no crossing is possible. At least one such $i$ exists, giving
+$\sum_i q_i>1$. The sequence argument shows that a covariance neighborhood
+of $R$ satisfies the inequality throughout some common upper interval.
+
+Zhang's covariance-uniform small-level theorem \cite[Theorem~2.1]{Zhang}
+covers a lower interval. On the remaining compact interval of levels,
+strictness at $R$ and joint continuity in $(R,\alpha)$ give a covariance
+neighborhood of validity. Joint continuity holds even for singular $R$
+since the boundary of the rejection event is contained in finitely many
+threshold hyperplanes with continuous one-dimensional Gaussian marginals.
+When $C=I$, the all-level neighborhoods of the duplicate-independent
+equality matrices, established earlier, already give the conclusion.
+Thus an open neighborhood of $\mathcal A_m$ has all-level validity.
+Compactness yields the stated positive distance.
+\end{proof}
+
+For example, let two correlations in a trivariate matrix be $u,v\in(0,1)$
+and let the correlation between the two remaining endpoints be $uv-\delta$.
+At $\delta=0$ the matrix has attractive precision, with one off-diagonal
+entry equal to zero. For $0<\delta<uv$, whenever the covariance remains
+positive definite, the three correlations are positive while the three
+partial correlations have signs $+,+,-$. No coordinate sign change can
+make the precision attractive, since the product of those partial
+correlations is negative and invariant under sign changes.
+The theorem gives all-level validity for $\sqrt2\,\delta<\epsilon_3$.

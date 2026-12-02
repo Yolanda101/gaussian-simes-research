@@ -1,0 +1,54 @@
+\paragraph{The interval $[1/128,1/8]$.}
+The verifier \texttt{cube-lower.cpp} uses the same latent variables,
+covariance bounds, and directed Gaussian-tail tables as the central
+interval verifier. It integrates the deficit $\alpha-F_R(\alpha)$.
+In particular, its error need only bound interactions between
+coordinates. Put $a=c_{\alpha/3}$, $b=c_{2\alpha/3}$, $c=c_\alpha$,
+and condition on the signed latent variables $X,Y$.
+Let $C_i$ be the class of $|Z_i|$ relative to the successive cutoffs
+$c,b,a$, numbered from 0 below all cutoffs to 3 above all three.
+Only $C_1,C_2$ are used below. For the conditional folded tail
+$T_u=\Pr(|Z_3|\ge u\mid X,Y)$, the conditional expected deficit
+equals
+\[
+ \begin{cases}
+ {\bf1}_{C_1=3}+{\bf1}_{C_2=3}-1+T_a,
+   &\max(C_1,C_2)=3\ \text{or }\min(C_1,C_2)\ge2,\\
+ T_a-T_c,&\text{otherwise, if }\min(C_1,C_2)\ge1,\\
+ T_a-T_b,&\text{otherwise, if }\max(C_1,C_2)\ge2,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Indeed the first two coordinates already force rejection in the first
+case; otherwise the final coordinate must exceed the indicated cutoff.
+The expression follows by subtracting the rejection indicator from
+the sum of the three first-rank singleton indicators and averaging.
+
+Take $A=65536$, $U=3A$ and evaluate at a rational level
+$\alpha=n/A$. The independent folded-normal $p$-values of $X,Y$
+have the uniform product law. Partition each margin using grid points
+$0,U,n,2n,3n$ and $\lfloor U(i/240)^3\rfloor$ for $1\le i<240$,
+all divided by $U$, sorted with repetitions removed. Each cell has an
+integer weight divided by $U^2$. The two relative signs for $X,Y$
+each have weight $1/2$. The cells touching zero in either coordinate
+are assigned the unconditional lower bound $-1$ on the deficit.
+Elsewhere, the first coordinate's class is fixed by the cell.
+Propagate the endpoints of both folded-normal quantile enclosures
+through the Cholesky representation to bound the class of $Z_2$
+from both sides. For each feasible class compute a lower bound on
+the displayed conditional deficit, using a lower bound for $T_a$ and
+an upper bound for the subtracted tail when present. The folded
+Gaussian tail increases with its absolute mean, so extremal means
+give valid bounds. Bound the two one-sided Gaussian tails separately
+over the residual variance interval, using their respective monotonicities.
+The minimum across possible classes is a valid cell bound. Adding
+both signs with their exact cell weights yields $B_n\le n/A-F_R(n/A)$.
+
+For an interval of levels with integer endpoints $l/A,u/A$ the test
+$B_u>(u-l)/A$ proves strict validity throughout the interval by
+monotonicity of $F_R$. Bisection of the initial interval yields 198
+certified intervals; the verifier prints the smallest certified margin
+as an exact rational number. Its accumulated numerators use signed
+128-bit integer arithmetic. For the stated parameters the absolute
+weighted numerator is at most $4U^2\cdot10^9$, and multiplication by
+$A$ remains below $2^{127}$.

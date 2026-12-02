@@ -1,0 +1,146 @@
+\subsection{Minimum gap at most one degree}
+\begin{theorem}
+Let three standard Gaussian variables be the projections of a planar
+standard normal vector on lines of angles $0,\delta,\beta$, where
+$0<\delta\le\pi/180$ and $\pi/2\le\beta\le\pi/2+\delta$. At every
+$0<\alpha<1$ their two-sided Simes rejection probability is strictly
+less than $\alpha$.
+\end{theorem}
+\begin{proof}
+Call those projections $X,Y,W$, in angle order, and define
+$c=c_\alpha,b=c_{2\alpha/3},a=c_{\alpha/3}$, where
+$c_t=\Phi^{-1}(1-t/2)$. Let $E$ be rejection and $E_0$ rejection for
+$(X,X,W)$. The weighted bivariate Simes inequality gives
+$\Pr(E_0)\le\alpha$. Set $g=\min(b-c,a-b)$,
+$k=\cos(\delta/2)$ and $d=2\sin(\delta/2)$. A gain $E\setminus E_0$
+must satisfy one of the following two conditions:
+\[
+  |W|\ge c,\quad |X|<c,\quad |Y|\ge b;
+  \qquad
+  |W|<c,\quad |X|<b,\quad |Y|\ge a.
+  \tag{W}
+\]
+Indeed, in the first case $|X|\ge c$ would make the contracted
+vector reject at rank three. In the second case $|X|\ge b$ would make
+it reject at rank two, so a split-vector rejection then needs $|Y|\ge a$.
+Endpoint ties have probability zero.
+
+First let $1/100\le\alpha<1$ and write $h=1-\alpha$. Then
+$c<2.58$ and $g>0.13$. To see the latter, for $0<u<\lambda u<1$
+the difference $c_u-c_{\lambda u}$ increases with $u$, by
+differentiation and the strict increase of the Gaussian hazard.
+At $\alpha=1/100$ the bounds $c_{1/100}<2.58$,
+$2.71<c_{1/150}<2.72$, and $c_{1/300}>2.9$ suffice.
+The first event in (W), upon conditioning on $|X|<c$, has probability
+at most $2h\exp[-0.13^2/(2\delta^2)]$, since $Y$ given $X$
+has conditional standard deviation $\sin\delta\le\delta$ and absolute
+conditional mean at most $|X|$. In the second event $|Y-X|\ge g$.
+The difference $Y-X$ is a projection in a direction at most
+$\delta/2$ from the line of $W$, times a factor $d\le\delta$.
+Conditioned on $|W|<c$, its absolute conditional mean is at most
+$\delta c<0.047$ and its conditional standard deviation at most
+$\delta^2/2$. Here and below, conditioning on a slab means applying
+the stated conditional bounds at each point of the slab. As
+$0.13-0.047>0.13\delta/2$, the second gain probability has the same
+upper bound. Thus total gain is at most
+$4h\exp[-0.13^2/(2\delta^2)]$.
+
+Write $X=Y\cos\delta+V\sin\delta$ and
+$W=Y\sin\gamma-V\cos\gamma$ with $V$ standard normal independent
+of $Y$ and $\gamma=\pi/2+\delta-\beta\in[0,\delta]$.
+For loss, restrict
+\[
+  \max(0,c-0.025\sin\delta)<Y<c,
+  \qquad c+0.06<V<c+0.09 .
+\]
+This makes $c<X<c+0.13$: for the lower bound use
+$\cos\delta+\sin\delta\ge1$; for the upper bound use
+$\delta(c+0.09)<0.049$. Also $c<|W|<c+0.13$, since
+$(c+0.06)\cos\gamma-c\sin\gamma>c$ by
+$c<2.58$, $\gamma<0.018$, and
+$\cos\gamma\ge1-\gamma^2/2$. Consequently the contracted vector
+rejects at rank three, while the split vector accepts. Throughout
+both integration intervals the standard normal density exceeds
+$0.01$. As $c\ge h$ and $0<h<1$, the loss probability is at least
+\[
+ 0.03(0.01)^2\min(c,0.025\sin\delta)
+ \;\ge\; 7.5\cdot10^{-8}h\sin\delta .
+\]
+This exceeds the gain bound: $x^{-1}\exp[-0.13^2/(2x^2)]$ increases
+up to $x=0.018$, at which $0.13^2/(2x^2)>26$, and
+$\sin\delta>0.99\delta$.
+
+Now let $0<\alpha\le1/100$, so $c>2.5$. First consider
+$\delta c^2\ge1.2$. Orient the coordinates as $(X,W,-Y)$, so that
+their pairwise correlations are nonpositive and their positive linear
+dependence has weights proportional to the sines of the corresponding
+opposite angular gaps. All three gaps are at most $\pi/2$. The smallest
+is $\delta$; denote the largest by $G$. The least ratio of the sum of
+two weights to the third is
+\[
+ K=\frac{\sin\delta+\sin(G+\delta)}{\sin G}
+  =\cos\delta+\cot(G/2)\sin\delta
+  \;\ge\;\cos\delta+\sin\delta .
+\]
+In particular $K>1$. If two same-sign magnitudes are at least $t>0$,
+the opposite-sign magnitude is at least $Kt$. By the normal hazard
+bound $\phi(x)/\overline\Phi(x)>x$ and
+$(K^2-1)c^2/2\ge c^2\sin(2\delta)/2>0.99\delta c^2>\log3$, we
+obtain $Kc>a$. The signed-pair charging argument therefore proves
+strict Simes: rank three adds nothing to rank one; the rank-one union
+bound overcounts by exactly the number of opposite-sign high pairs
+with magnitudes in $[a,\infty)$; and any rank-two increment requires an
+opposite-sign pair in $[b,a)$. For either opposite sign orientation,
+the signed bivariate has correlation $r\ge0$. The two marginal
+positive intervals have equal mass, and $x\mapsto\Pr(G_2\ge b\mid
+G_1=x)$ increases. Exchangeability gives
+$\Pr(G_1,G_2\in[a,\infty))\ge\Pr(G_1,G_2\in[b,a))$, strictly for
+$r>0$. Such a pair exists.
+
+It remains that $c>2.5$ and $\delta c^2\le1.2$. The standard Mills
+bounds $x<\phi(x)/\overline\Phi(x)<x+x^{-1}$ for $x>0$ show that
+$b<c+0.41/c$ and $a<c+1.1/c$ by integrating the lower hazard
+bound. Using these estimates and the upper hazard bound also gives
+\[
+ b-c>\frac{\log(3/2)}{c+1.41/c}>\frac{0.32}{c},
+ \qquad a-b>\frac{\log2}{c+2.1/c}>\frac{0.32}{c}.
+\]
+We have $\delta c\le\sqrt{1.2\delta}<0.147$,
+$g/\delta>2.17$ and $\lambda=c\delta/2<0.074$.
+Take independent standard normal variables $A,B$ on the midpoint
+axis and its perpendicular, with
+$X=kA+dB/2$ and $Y=kA-dB/2$. Given $B$, either high--low pair in (W)
+restricts $A$ to at most one interval of length
+$(d|B|-g)_+/k$. Indeed, when $B$ has fixed sign, only one of the two
+signs for the larger absolute coordinate is possible. In both cases
+$|A|\ge\max(0,c-d|B|/2)$ and so
+$\phi(A)\le\phi(c)e^{\lambda|B|}$. Summing gives
+\[
+ \Pr(E\setminus E_0)
+ \le \frac{2\delta\phi(c)}{k}
+   \mathbb E\big[(|B|-2.17)_+e^{0.074|B|}\big]
+ <0.05\delta\phi(c).
+\]
+For the last bound, write $s=2.17-0.074>2$. The expectation is
+$2e^{0.074^2/2}(\phi(s)-s\overline\Phi(s))$, at most
+$2e^{0.074^2/2}\phi(s)/(1+s^2)$ by the lower Mills bound.
+One may use $\phi(2)<0.055$, $e^{0.074^2/2}<1.004$, and $k>0.999$.
+
+For the loss restrict $1/2<B<3/2$ and
+$b-dB/2<kA<b+dB/2$. This implies $0<Y<b<X<a$ since
+$a-b>2.17\delta$. Also $|W|\le(\delta/2)|A|+|B|<c$. To check
+this last bound and the density in the interval, observe
+$A<(c+0.41/c+0.75\delta)/k$ and $1/k\le1+\delta^2$, so that
+$c(A-c)<0.55$ by $c\delta<0.147$, $c^2\delta^2<0.0216$ and
+$\delta<0.018$. In particular $A<c+0.22$ and $A\delta/2<0.076$;
+also $\phi(A)>\phi(c)/2$ since
+$(A^2-c^2)/2<0.55+0.22^2/2<\log2$, trivially if $A<c$.
+Only the contracted vector rejects. The probability of this loss is at
+least
+\[
+ \frac{d\phi(c)}{2k}\int_{1/2}^{3/2} u\phi(u)\,du
+ >0.099\delta\phi(c),
+\]
+using $\phi(1/2)-\phi(3/2)>0.2$ and $d>0.99\delta$.
+This dominates the gain and proves the theorem.
+\end{proof}

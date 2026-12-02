@@ -1,0 +1,61 @@
+\section{Uniformity in the level near complete duplication}
+
+Write $F_R(\alpha)$ for the probability that the two-sided Simes test
+rejects under a centered Gaussian vector with correlation matrix $R$.
+The following neighborhood may depend on the number of tests.
+
+\begin{theorem}
+For each fixed $m\ge2$ there exists $s_m>0$ with the following property.
+Put $s=\max_{i,j}\sqrt{1-R_{ij}^2}$. If $0<s<s_m$, then
+$F_R(\alpha)<\alpha$ at every $0<\alpha<1$.
+When $s=0$, all the two-sided $p$-values coincide almost surely and
+$F_R(\alpha)=\alpha$.
+\end{theorem}
+
+\begin{proof}
+The small-level theorem and its equality criterion in \cite{Zhang} give
+$a=a_m\in(0,1)$ such that the claimed strict inequality holds for
+$0<\alpha\le a$ whenever $0<s<1$. Indeed, an equality configuration
+with more than one independent group must contain a zero correlation,
+which would give $s=1$.
+
+Write $c_u=\Phi^{-1}(1-u/2)$, including $c_1=0$. For
+$a\le\alpha<1$, put $h=1-\alpha$, $b=c_\alpha$, and
+$B=c_{(m-1)\alpha/m}$. The strictly positive continuous function
+$c_{(m-1)\alpha/m}-c_\alpha$ on $[a,1]$ has a minimum $g>0$.
+Let $M=\max_k|Z_k|$. For every index $l$,
+\[
+ \Pr\{|Z_l|<b,\ M\ge B\}\le 2m h\exp\{-g^2/(2s^2)\}.
+\]
+Indeed, conditionally on $Z_l=x$, $Z_k$ is Gaussian with mean
+$R_{kl}x$ and standard deviation at most $s$. When $|x|<b$ its
+mean has magnitude at most $b$, and the claim follows by the Gaussian
+tail and union bounds and $\Pr\{|Z_l|<b\}=h$. A deterministic
+conditional coordinate cannot reach $B$.
+
+Choose $i,j$ attaining $s>0$, and flip the sign of $Z_i$ if necessary
+so that $r=R_{ij}=\sqrt{1-s^2}$. Let $K=\{|Z_i|\ge b\}$ and let
+$E$ be the Simes rejection event. On $E\setminus K$, a rank below $m$
+must reject, so $M\ge B$. Conversely, $K\cap\{|Z_j|<b, M<B\}$
+lies in $K\setminus E$. Consequently,
+\[
+ \alpha-F_R(\alpha)
+ \ge \Pr\{|Z_i|\ge b,\ |Z_j|< b\}
+      -4mh\exp\{-g^2/(2s^2)\}.
+\]
+For $x\in[\max(0,b-s),b]$ the conditional mean $rx$ satisfies
+$(b-rx)/s\le1+c_a$, since $(1-r)/s=s/(1+r)\le1$.
+The standard normal density on this interval is at least $\phi(c_a)$.
+Thus the first term is at least
+$\phi(c_a)\overline\Phi(1+c_a)\min(s,b)$, where
+$\overline\Phi=1-\Phi$. Now $h=2\int_0^b\phi(x)\,dx
+\le 2\phi(0)b$ and $2\phi(0)<1$. Both $s$ and $b$ are at least $sh$.
+For $C_a=\phi(c_a)\overline\Phi(1+c_a)>0$ we conclude that
+\[
+ \alpha-F_R(\alpha)
+ \ge h\{C_a s-4m\exp[-g^2/(2s^2)]\}.
+\]
+Choosing $s_m\in(0,1)$ small enough makes the braces positive throughout
+$(0,s_m)$. If $s=0$, each $Z_i$ equals $Z_1$ up to a deterministic
+sign almost surely, yielding the equality assertion.
+\end{proof}
